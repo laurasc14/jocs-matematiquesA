@@ -133,6 +133,7 @@
     h += '<a class="card estudi-link" href="estudi.html"><span class="badge tr">ESTUDI</span> <b>Teoria</b> · Tota la teoria del trimestre, amb definicions, fórmules, exemples resolts i errors típics. Ideal per preparar els bosses i la prova. →</a>';
     h += '<h2 class="part">Nivells</h2>';
     CGS.NIVELLS.forEach(function (nv) { h += levelHTML(nv); });
+    h += '<a class="card estudi-link" href="joc-primaria.html"><span class="badge tr">REPÀS PREVI</span> <b>Joc de fraccions i nombres</b> · Repàs de primària per anar segur als nivells: 5 fases de fraccions i 5 de nombres grans. →</a>';
     if (CGS.REPAS) {
       h += '<h2 class="part">Mode repàs</h2><p class="small">Tria un tema i fes una ronda d\'exercicis barrejats, pas a pas. Sempre obert; compta la teva millor ronda de cada tema i queda al diari de procés.</p><div class="missions">';
       CGS.REPAS.missions.forEach(function (m) {

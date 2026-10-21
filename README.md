@@ -186,6 +186,7 @@ També funciona sense internet: obre `index.html` directament amb el navegador.
 ```
 index.html        inici: tria de temporada (T1, T2, T3)
 temporada1.html   Temporada 1: el joc pas a pas (nivells 0–3, repàs, diari)
+joc-primaria.html repàs previ: joc de fraccions i nombres (primària), enllaçat a l'Inici i al mapa sota el Nivell 3
 estudi.html       apartat d'estudi: teoria de les unitats 0 a 3
 estudi-2a.html    apartat d'estudi de la Temporada 2: funcions i trigonometria (nivells 4 a 6)
 formularis-1a.html  formularis dels nivells 0 a 3
