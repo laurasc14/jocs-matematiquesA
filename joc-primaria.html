@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joc de fraccions i nombres · Corbatera Games Studio</title>
+<style>
+:root{--verd:#2e7d4f;--fons:#f5f7f4;--text:#1d2a22;--card:#ffffff;--buit:#ffffff;--pinta:#4caf7a;--ok:#2e7d32;--ko:#c62828;}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--fons:#15201a;--text:#e6efe9;--card:#1f2c25;--buit:#22332a;--pinta:#3fa06c;--verd:#3d9a64;--ok:#7bd88f;--ko:#ff8a80;}}
+:root[data-theme="dark"]{--fons:#15201a;--text:#e6efe9;--card:#1f2c25;--buit:#22332a;--pinta:#3fa06c;--verd:#3d9a64;--ok:#7bd88f;--ko:#ff8a80;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--fons);color:var(--text);padding-top:env(safe-area-inset-top,0px)}
+header{background:var(--verd);color:#fff;padding:14px 18px}
+header h1{margin:4px 0 0;font-size:20px}
+header small{opacity:.85;font-size:13px}
+.fase{display:inline-block;background:#ffffff33;padding:2px 8px;border-radius:6px;font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+main{max-width:660px;margin:0 auto;padding:16px}
+.bloc{margin-bottom:8px}
+.bloc-nom{font-size:13px;opacity:.8;margin:6px 0 4px;text-transform:uppercase;letter-spacing:.05em}
+.botons-nav{display:flex;gap:6px;flex-wrap:wrap}
+.card{background:var(--card);border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 1px 3px #0002}
+.enunciat{font-size:17px;margin:0 0 12px}
+.fr{font-size:24px;font-weight:700;white-space:nowrap}
+.num{font-size:26px;font-weight:700;letter-spacing:.02em}
+.hl{color:var(--ko);text-decoration:underline}
+.barra{display:flex;height:90px;border:2px solid var(--text);border-radius:6px;overflow:hidden}
+.cel{flex:1;background:var(--buit);border-right:2px solid var(--text);cursor:pointer;transition:background .15s}
+.cel:last-child{border-right:none}
+.cel.on{background:var(--pinta)}
+.cel.fix{cursor:default}
+.cel:focus-visible{outline:3px solid #ffb300;outline-offset:-3px}
+.dues{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.dues .barra{height:110px}
+@media (max-width:520px){.dues{grid-template-columns:1fr}}
+.etiqueta{font-size:13px;opacity:.8;margin-bottom:4px}
+button{font:inherit;padding:10px 16px;border-radius:8px;border:none;background:var(--verd);color:#fff;cursor:pointer;margin:4px 4px 4px 0}
+button.sec{background:transparent;color:var(--text);border:2px solid var(--verd)}
+button:disabled{opacity:.45;cursor:default}
+.opcions{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opcions button{background:var(--card);color:var(--text);border:2px solid var(--verd);font-size:20px;min-width:96px}
+.inp{font:inherit;font-size:22px;padding:8px 10px;width:100%;max-width:260px;border-radius:8px;border:2px solid var(--verd);background:var(--card);color:var(--text);margin-top:8px}
+.missatge{min-height:26px;font-weight:600;margin-top:10px}
+.ok{color:var(--ok)}
+.ko{color:var(--ko)}
+.progres{display:flex;justify-content:space-between;font-size:14px;opacity:.85;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header>
+  <span class="fase">Joc · Primària</span>
+  <h1>Joc de fraccions i nombres</h1>
+  <small>Corbatera Games Studio · Matemàtiques A</small>
+</header>
+
+<main>
+  <nav id="nav"></nav>
+  <div class="card" id="joc"></div>
+</main>
+
+<script>
+const DEN = [2, 3, 4, 5, 6, 8, 10];
+const RONDES = 5;
+const MAX_INTENTS = 3;
+
+const r = n => Math.floor(Math.random() * n);
+const ri = (a, b) => a + r(b - a + 1);
+const triar = arr => arr[r(arr.length)];
+const $ = s => document.querySelector(s);
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u202f');
+const norm = s => String(s).replace(/[\s.\u00a0\u202f\u2009]/g, '');
+
+function barra(n, set, fixa, etiqueta) {
+  const d = document.createElement('div');
+  d.className = 'barra';
+  d.setAttribute('role', 'group');
+  d.setAttribute('aria-label', etiqueta);
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'cel' + (set.has(i) ? ' on' : '') + (fixa ? ' fix' : '');
+    if (!fixa) {
+      c.tabIndex = 0;
+      c.setAttribute('role', 'button');
+      const alterna = () => {
+        if (S.fet) return;
+        if (set.has(i)) set.delete(i); else set.add(i);
+        c.classList.toggle('on', set.has(i));
+      };
+      c.onclick = alterna;
+      c.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } };
+    }
+    d.appendChild(c);
+  }
+  return d;
+}
+
+function etiquetat(text, el) {
+  const w = document.createElement('div');
+  const e = document.createElement('div');
+  e.className = 'etiqueta';
+  e.textContent = text;
+  w.append(e, el);
+  return w;
+}
+
+function add(joc, html) {
+  const d = document.createElement('div');
+  d.innerHTML = html;
+  joc.appendChild(d);
+  return d;
+}
+
+function botons(llista) {
+  const div = document.createElement('div');
+  llista.forEach(([txt, fn, sec]) => {
+    const b = document.createElement('button');
+    b.textContent = txt;
+    if (sec) b.className = 'sec';
+    b.onclick = fn;
+    div.appendChild(b);
+  });
+  return div;
+}
+
+function entrada() {
+  const i = document.createElement('input');
+  i.id = 'inp';
+  i.className = 'inp';
+  i.type = 'text';
+  i.inputMode = 'numeric';
+  i.autocomplete = 'off';
+  i.placeholder = 'Escriu la resposta';
+  i.onkeydown = e => { if (e.key === 'Enter') comprova(); };
+  return i;
+}
+
+function numericaCheck(ans, errHint) {
+  const v = norm($('#inp').value);
+  if (v === String(ans)) acaba(true, 'Correcte! La resposta és ' + fmt(ans) + '.');
+  else fallada(errHint);
+}
+
+const hl = (n, pos) => {
+  const s = String(n);
+  let out = '';
+  for (let i = 0; i < s.length; i++) {
+    const esquerra = s.length - i;
+    if (i > 0 && esquerra % 3 === 0) out += '\u202f';
+    out += i === pos ? '<b class="hl">' + s[i] + '</b>' : s[i];
+  }
+  return out;
+};
+
+/* ---------- Fases ---------- */
+
+const FASES = [
+  // ===== FRACCIONS =====
+  {
+    bloc: 'Fraccions', nom: '1 · Pinta la fracció',
+    prep() { S.b = triar(DEN); S.a = ri(1, S.b - 1); S.on = new Set(); S.sol = S.a + '/' + S.b; },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Pinta <span class="fr">' + S.a + '/' + S.b + '</span> del rectangle.</p>');
+      joc.appendChild(barra(S.b, S.on, false, 'Rectangle de ' + S.b + ' parts'));
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Divideix el tot en ' + S.b + ' parts iguals i pinta-ne ' + S.a + '.', '')]
+      ]));
+    },
+    comprova() {
+      if (S.on.size === S.a) acaba(true, 'Correcte! ' + S.a + ' de ' + S.b + ' parts pintades.');
+      else fallada('Ara n\'hi ha ' + S.on.size + '. El denominador és el nombre total de parts iguals.');
+    }
+  },
+  {
+    bloc: 'Fraccions', nom: '2 · Quina és?',
+    prep() {
+      S.b = triar(DEN); S.a = ri(1, S.b - 1);
+      S.on = new Set(Array.from({ length: S.a }, (_, i) => i));
+      S.sol = S.a + '/' + S.b;
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Quina fracció del rectangle està pintada?</p>');
+      joc.appendChild(barra(S.b, S.on, true, 'Rectangle amb ' + S.a + ' de ' + S.b + ' parts pintades'));
+      const div = document.createElement('div');
+      div.className = 'opcions';
+      const cands = [S.b + '/' + S.a, (S.a + 1) + '/' + S.b, S.a + '/' + (S.b + 1), S.a + '/' + (S.b - 1)]
+        .filter(x => x !== S.sol && (x.split('/')[0] !== x.split('/')[1]) && Number(x.split('/')[1]) >= 2);
+      const distr = [...new Set(cands)].sort(() => Math.random() - 0.5).slice(0, 2);
+      [S.sol, ...distr].sort(() => Math.random() - 0.5).forEach(o => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        b.onclick = () => {
+          if (S.fet) return;
+          if (o === S.sol) acaba(true, 'Molt bé: ' + S.sol + '. El denominador són les parts iguals i el numerador les pintades.');
+          else fallada('Mira bé: el denominador és en quantes parts iguals està dividit el tot, i el numerador, quantes estan pintades.');
+        };
+        div.appendChild(b);
+      });
+      joc.appendChild(div);
+    },
+    comprova() {}
+  },
+  {
+    bloc: 'Fraccions', nom: '3 · Equivalents',
+    prep() { S.b = triar([2, 3, 4]); S.a = ri(1, S.b - 1); S.k = triar([2, 3]); S.on = new Set(); S.sol = S.a * S.k; },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">A l\'esquerra hi ha <span class="fr">' + S.a + '/' + S.b + '</span>. Pinta a la dreta la mateixa quantitat.</p>');
+      const dues = document.createElement('div');
+      dues.className = 'dues';
+      const esq = new Set(Array.from({ length: S.a }, (_, i) => i));
+      dues.append(
+        etiquetat('Esquerra', barra(S.b, esq, true, 'Referència')),
+        etiquetat('Dreta (' + S.b * S.k + ' parts)', barra(S.b * S.k, S.on, false, 'Rectangle a pintar'))
+      );
+      joc.appendChild(dues);
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Cada part de l\'esquerra són ' + S.k + ' parts de la dreta. Has de pintar ' + S.sol + '.', '')]
+      ]));
+    },
+    comprova() {
+      if (S.on.size === S.sol) acaba(true, 'Exacte: ' + S.sol + ' de ' + (S.b * S.k) + ' parts. ' + S.a + '/' + S.b + ' = ' + S.sol + '/' + (S.b * S.k) + '.');
+      else fallada('Ara n\'hi ha ' + S.on.size + ' pintades. Ha de quedar la mateixa àrea que a l\'esquerra.');
+    }
+  },
+  {
+    bloc: 'Fraccions', nom: '4 · Més gran?',
+    prep() {
+      let b, d, a, c;
+      if (Math.random() < 0.2) {
+        b = triar([2, 3, 4, 5]); d = b * triar([2, 3]); a = ri(1, b - 1); c = a * (d / b);
+      } else {
+        do { b = triar(DEN); d = triar(DEN); a = ri(1, b - 1); c = ri(1, d - 1); } while (a * d === c * b);
+      }
+      S.a = a; S.b = b; S.c = c; S.d = d;
+      S.opA = a + '/' + b; S.opB = c + '/' + d;
+      S.sol = a * d > c * b ? S.opA : (a * d < c * b ? S.opB : 'Són iguals');
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Quina és més gran?</p>');
+      const dues = document.createElement('div');
+      dues.className = 'dues';
+      const fixa = (n, k) => new Set(Array.from({ length: k }, (_, i) => i));
+      dues.append(
+        etiquetat(S.opA, barra(S.b, fixa(0, S.a), true, S.opA)),
+        etiquetat(S.opB, barra(S.d, fixa(0, S.c), true, S.opB))
+      );
+      joc.appendChild(dues);
+      const div = document.createElement('div');
+      div.className = 'opcions';
+      [S.opA, S.opB, 'Són iguals'].sort(() => Math.random() - 0.5).forEach(o => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        b.onclick = () => {
+          if (S.fet) return;
+          if (o === S.sol) acaba(true, 'Correcte. ' + (S.sol === 'Són iguals' ? S.opA + ' i ' + S.opB + ' ocupen la mateixa part del tot.' : S.sol + ' té més part pintada.'));
+          else fallada('Compara quina part del rectangle és més gran. Pot ser que els dos rectangles estiguin dividits en parts diferents.');
+        };
+        div.appendChild(b);
+      });
+      joc.appendChild(div);
+    },
+    comprova() {}
+  },
+  {
+    bloc: 'Fraccions', nom: '5 · Sumar',
+    prep() { S.b = triar([4, 5, 6, 8, 10]); S.a = ri(1, S.b - 2); S.c = ri(1, S.b - S.a); S.sol = S.a + S.c; },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Suma: <span class="fr">' + S.a + '/' + S.b + ' + ' + S.c + '/' + S.b + ' = ?/' + S.b + '</span></p>');
+      const dues = document.createElement('div');
+      dues.className = 'dues';
+      const fixa = k => new Set(Array.from({ length: k }, (_, i) => i));
+      dues.append(
+        etiquetat(S.a + '/' + S.b, barra(S.b, fixa(S.a), true, 'Primera fracció')),
+        etiquetat(S.c + '/' + S.b, barra(S.b, fixa(S.c), true, 'Segona fracció'))
+      );
+      joc.appendChild(dues);
+      add(joc, '<p class="enunciat">Quin és el numerador del resultat?</p>');
+      joc.appendChild(entrada());
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Les dues fraccions tenen el mateix denominador: suma només els numeradors.', '')]
+      ]));
+    },
+    comprova() {
+      const v = norm($('#inp').value);
+      if (v === String(S.sol)) acaba(true, 'Correcte: ' + S.a + ' + ' + S.c + ' = ' + S.sol + ', així que el resultat és ' + S.sol + '/' + S.b + '.');
+      else fallada('Quantes parts de ' + S.b + ' hi ha pintades en total? Sumant els numeradors ho trobaràs.');
+    }
+  },
+
+  // ===== NÚMEROS GRANS =====
+  {
+    bloc: 'Números grans', nom: '6 · Valor de posició',
+    prep() {
+      const len = ri(4, 7);
+      const n = ri(Math.pow(10, len - 1), Math.pow(10, len) - 1);
+      const s = String(n);
+      let pos;
+      do { pos = ri(0, len - 1); } while (s[pos] === '0');
+      S.n = n; S.pos = pos;
+      S.sol = fmt(Number(s[pos]) * Math.pow(10, len - 1 - pos));
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">En el número <span class="num">' + hl(S.n, S.pos) + '</span>, quin valor té el dígit marcat?</p>');
+      joc.appendChild(entrada());
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Mira quantes posicions hi ha fins a les unitats: cada posició és deu vegades més gran que la de la dreta.', '')]
+      ]));
+    },
+    comprova() {
+      const s = String(S.n);
+      const ans = Number(s[S.pos]) * Math.pow(10, s.length - 1 - S.pos);
+      numericaCheck(ans, 'Compta les posicions des de les unitats: el valor depèn de la posició, no només del dígit.');
+    }
+  },
+  {
+    bloc: 'Números grans', nom: '7 · Descompondre',
+    prep() {
+      const len = ri(5, 7);
+      const n = ri(Math.pow(10, len - 1), Math.pow(10, len) - 1);
+      const s = String(n);
+      S.n = n;
+      S.terms = [];
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] !== '0') S.terms.push(fmt(Number(s[i]) * Math.pow(10, s.length - 1 - i)));
+      }
+      S.sol = fmt(n);
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Quin número és?</p>');
+      add(joc, '<p class="num">' + S.terms.join(' + ') + ' = ?</p>');
+      joc.appendChild(entrada());
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Escriu cada terme al seu lloc: milers, centenars, desenes i unitats.', '')]
+      ]));
+    },
+    comprova() { numericaCheck(S.n, 'Suma els termes un a un començant pel més gran.'); }
+  },
+  {
+    bloc: 'Números grans', nom: '8 · Més gran o més petit',
+    prep() {
+      S.a = ri(1000, 9999999);
+      S.b = Math.random() < 0.3 ? S.a : ri(1000, 9999999);
+      S.sol = S.a > S.b ? '>' : (S.a < S.b ? '<' : '=');
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Escull el signe correcte:</p>');
+      add(joc, '<p class="num">' + fmt(S.a) + ' &nbsp; ? &nbsp; ' + fmt(S.b) + '</p>');
+      const div = document.createElement('div');
+      div.className = 'opcions';
+      ['<', '=', '>'].forEach(o => {
+        const b = document.createElement('button');
+        b.textContent = o;
+        b.onclick = () => {
+          if (S.fet) return;
+          if (o === S.sol) acaba(true, 'Correcte: ' + fmt(S.a) + ' ' + S.sol + ' ' + fmt(S.b) + '. Compara primer les xifres de més valor.');
+          else fallada('Mira primer quin número té més dígits, i si en tenen el mateix, compara la xifra de més valor.');
+        };
+        div.appendChild(b);
+      });
+      joc.appendChild(div);
+    },
+    comprova() {}
+  },
+  {
+    bloc: 'Números grans', nom: '9 · Arrodonir',
+    prep() {
+      S.n = ri(1000, 9999999);
+      const opts = [10, 100, 1000, 10000, 100000, 1000000].filter(u => u < S.n);
+      S.u = triar(opts);
+      S.sol = fmt(Math.round(S.n / S.u) * S.u);
+    },
+    pinta(joc) {
+      const noms = { 10: 'desena', 100: 'centena', 1000: 'miler', 10000: 'desena de milers', 100000: 'centena de milers', 1000000: 'milió' };
+      add(joc, '<p class="enunciat">Arrodoneix <span class="num">' + fmt(S.n) + '</span> a la ' + noms[S.u] + ' més propera.</p>');
+      joc.appendChild(entrada());
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Mira la xifra just a la dreta de la posició: si és 5 o més, puja.', '')]
+      ]));
+    },
+    comprova() { numericaCheck(Math.round(S.n / S.u) * S.u, 'Mira la xifra de la dreta de la posició d\'arrodoniment: 5 o més puja, menys de 5 es queda igual.'); }
+  },
+  {
+    bloc: 'Números grans', nom: '10 · Sumes i restes',
+    prep() {
+      let a = ri(1000, 500000), b = ri(1000, 500000);
+      const op = triar(['+', '−']);
+      if (op === '−' && a < b) { const t = a; a = b; b = t; }
+      S.a = a; S.b = b; S.op = op;
+      S.sol = fmt(op === '+' ? a + b : a - b);
+      S.res = op === '+' ? a + b : a - b;
+    },
+    pinta(joc) {
+      add(joc, '<p class="enunciat">Calcula:</p>');
+      add(joc, '<p class="num">' + fmt(S.a) + ' ' + S.op + ' ' + fmt(S.b) + ' = ?</p>');
+      joc.appendChild(entrada());
+      joc.appendChild(botons([
+        ['Comprova', comprova],
+        ['Pista', () => diu('Fes-ho per columnes, començant per les unitats i portant les xifres quan cal.', '')]
+      ]));
+    },
+    comprova() { numericaCheck(S.res, 'Fes-ho per columnes: comença per les unitats i porta les xifres quan cal.'); }
+  }
+];
+
+/* ---------- Motor ---------- */
+
+let S = { fase: 0, i: 0, ok: 0, intents: 0, fet: false, on: new Set(), sol: '' };
+
+function novaFase(f) {
+  S = { fase: f, i: 0, ok: 0, intents: 0, fet: false, on: new Set(), sol: '' };
+  pintaNav();
+  ronda();
+}
+
+function pintaNav() {
+  const nav = $('#nav');
+  nav.innerHTML = '';
+  const blocs = [...new Set(FASES.map(f => f.bloc))];
+  blocs.forEach(bloc => {
+    const div = document.createElement('div');
+    div.className = 'bloc';
+    const t = document.createElement('div');
+    t.className = 'bloc-nom';
+    t.textContent = bloc;
+    const row = document.createElement('div');
+    row.className = 'botons-nav';
+    FASES.forEach((f, idx) => {
+      if (f.bloc !== bloc) return;
+      const b = document.createElement('button');
+      b.textContent = f.nom;
+      if (idx !== S.fase) b.className = 'sec';
+      b.onclick = () => novaFase(idx);
+      row.appendChild(b);
+    });
+    div.append(t, row);
+    nav.appendChild(div);
+  });
+}
+
+function ronda() {
+  S.intents = 0;
+  S.fet = false;
+  S.on = new Set();
+  FASES[S.fase].prep();
+  pinta();
+}
+
+function pinta() {
+  const joc = $('#joc');
+  joc.innerHTML = '';
+  const prog = document.createElement('div');
+  prog.className = 'progres';
+  prog.innerHTML = '<span>Ronda ' + (S.i + 1) + ' de ' + RONDES + '</span><span>A la primera: ' + S.ok + '</span>';
+  joc.appendChild(prog);
+  FASES[S.fase].pinta(joc);
+  const msg = document.createElement('div');
+  msg.className = 'missatge';
+  msg.id = 'msg';
+  joc.appendChild(msg);
+}
+
+function comprova() {
+  if (S.fet) return;
+  FASES[S.fase].comprova();
+}
+
+function diu(txt, classe) {
+  const m = $('#msg');
+  if (m) { m.textContent = txt; m.className = 'missatge ' + classe; }
+}
+
+function fallada(txt) {
+  if (S.fet) return;
+  S.intents++;
+  if (S.intents >= MAX_INTENTS) {
+    acaba(false, 'La resposta era ' + S.sol + '. Ho tornem a intentar en la següent ronda.');
+  } else {
+    diu(txt + ' (intent ' + S.intents + ' de ' + MAX_INTENTS + ')', 'ko');
+  }
+}
+
+function acaba(correcte, txt) {
+  S.fet = true;
+  if (correcte && S.intents === 0) S.ok++;
+  diu(txt, correcte ? 'ok' : 'ko');
+  const joc = $('#joc');
+  const seg = document.createElement('button');
+  seg.textContent = S.i + 1 < RONDES ? 'Següent ronda →' : 'Veure resultat';
+  seg.onclick = () => {
+    S.i++;
+    if (S.i >= RONDES) resultat(); else ronda();
+  };
+  joc.appendChild(seg);
+}
+
+function resultat() {
+  const joc = $('#joc');
+  joc.innerHTML = '';
+  const h = document.createElement('p');
+  h.className = 'enunciat';
+  h.textContent = FASES[S.fase].nom + ': ' + S.ok + ' de ' + RONDES + ' a la primera.';
+  const t = document.createElement('p');
+  t.textContent = S.ok >= 4
+    ? 'Molt bé! Pots passar a la fase següent.'
+    : 'Repeteix la fase: hi ha exercicis nous cada vegada.';
+  joc.append(h, t);
+  joc.appendChild(botons([
+    ['Repeteix la fase', () => novaFase(S.fase)],
+    ['Fase següent', () => novaFase(Math.min(S.fase + 1, FASES.length - 1))]
+  ]));
+}
+
+novaFase(0);
+</script>
+</body>
+</html>

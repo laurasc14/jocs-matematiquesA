@@ -50,6 +50,8 @@ L'ampliació (racionalització, exponents fraccionaris, fraccions algebraiques, 
 
 Als polinomis, l'alumnat escriu cada coeficient en una casella amb el seu signe (0 si el terme no hi és).
 
+Joc de fraccions i nombres (primària, repàs previ): joc-primaria.html. 5 fases de fraccions i 5 de nombres grans.
+
 ## Estudi (teoria)
 
 `estudi.html` és l'apartat de teoria del trimestre (unitats 0 a 3): definicions, regles i fórmules, exemples resolts i errors típics, amb índex, cercador i opció d'imprimir o desar en PDF.
