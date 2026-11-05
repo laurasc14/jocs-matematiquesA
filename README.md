@@ -126,13 +126,13 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 
 | Episodi | Sessió | Minijoc |
 |---|---|---|
-| 1 · El joc creix | S47 · dc 9/12 | Presentació de la Temporada 2 i primera ullada: què fa el personatge segons la gràfica |
-| 2 · Històries amb gràfiques | S48 · dj 10/12 | Tria la gràfica de cada història i la història de cada gràfica (10 preguntes) |
-| 3 · Juga i registra | S49 · dl 14/12 | «Caça monedes» 30 s → taula de dades (punts i vides cada 3 s) → gràfiques → preguntes |
-| 4 · Dissenya el salt | S50 · dt 15/12 | Controls lliscants de h(t) = −5t² + vt + h₀ i 5 reptes (altura màxima, aterratge, mur, plataforma) |
-| 5 · Dominó de gràfiques | S51 · dc 16/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
-| 6 · Posa't al dia | S52 · dj 17/12 | Llista del que falta: missions dels nivells 2 i 3, informe i preguntes ràpides |
-| 7 · Enigma de Nadal | S53 · dl 21/12 | Cinc cadenats amb continguts del trimestre; codi final 4 3 5 8 6 |
+| Pròleg · Posa't al dia | S47 · dc 9/12 | Sessió de tancament: llista del que falta (missions dels nivells 2 i 3, informe i preguntes ràpides) |
+| 1 · El joc creix | S48 · dj 10/12 | Presentació de la Temporada 2 i primera ullada: què fa el personatge segons la gràfica |
+| 2 · Històries amb gràfiques | S49 · dl 14/12 | Tria la gràfica de cada història i la història de cada gràfica (10 preguntes) |
+| 3 · Juga i registra | S50 · dt 15/12 | «Caça monedes» 30 s → taula de dades (punts i vides cada 3 s) → gràfiques → preguntes |
+| 4 · Dissenya el salt | S51 · dc 16/12 | Controls lliscants de h(t) = −5t² + vt + h₀ i 5 reptes (altura màxima, aterratge, mur, plataforma) |
+| 5 · Dominó de gràfiques | S52 · dj 17/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
+| 6 · Enigma de Nadal | S53 · dl 21/12 | Cinc cadenats amb continguts del trimestre; codi final 4 3 5 8 6 |
 
 ## Mode repàs
 

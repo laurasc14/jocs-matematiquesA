@@ -57,12 +57,12 @@
 
   // ---------- Episodis ----------
   var EPS = [
-    { id: 'e1', s: 'S47', d: '2026-12-09', dl: 'dc 9/12', t: 'El joc creix', desc: 'Presentació de la Temporada 2 i primera ullada a les gràfiques.', medal: 'Temporada 2 desbloquejada', fn: ep1 },
-    { id: 'e2', s: 'S48', d: '2026-12-10', dl: 'dj 10/12', t: 'Històries amb gràfiques', desc: 'Quina gràfica explica cada història? I quina història explica cada gràfica?', medal: 'Narrador/a de gràfiques', fn: ep2 },
-    { id: 'e3', s: 'S49', d: '2026-12-14', dl: 'dl 14/12', t: 'Juga i registra', desc: 'Juga 30 segons a «Caça monedes», mira la taula de les teves dades i la seva gràfica.', medal: 'Analista de partides', fn: ep3 },
-    { id: 'e4', s: 'S50', d: '2026-12-15', dl: 'dt 15/12', t: 'Dissenya el salt', desc: 'Mou els controls i fes que el salt superi els reptes. Connexió amb el Nivell 2.', medal: 'Dissenyador/a de salts', fn: ep4 },
-    { id: 'e5', s: 'S51', d: '2026-12-16', dl: 'dc 16/12', t: 'Dominó de gràfiques', desc: 'Memory per parelles: troba cada història amb la seva gràfica.', medal: 'Memòria de dades', fn: ep5 },
-    { id: 'e6', s: 'S52', d: '2026-12-17', dl: 'dj 17/12', t: 'Posa\'t al dia', desc: 'Què et queda pendent del trimestre: missions, informes i preguntes ràpides.', medal: 'Al dia', fn: ep6 },
+    { id: 'e6', pro: true, s: 'S47', d: '2026-12-09', dl: 'dc 9/12', t: 'Posa\'t al dia', desc: 'Abans de començar: què et queda pendent del trimestre (missions, informes i preguntes ràpides).', medal: 'Al dia', fn: ep6 },
+    { id: 'e1', s: 'S48', d: '2026-12-10', dl: 'dj 10/12', t: 'El joc creix', desc: 'Presentació de la Temporada 2 i primera ullada a les gràfiques.', medal: 'Temporada 2 desbloquejada', fn: ep1 },
+    { id: 'e2', s: 'S49', d: '2026-12-14', dl: 'dl 14/12', t: 'Històries amb gràfiques', desc: 'Quina gràfica explica cada història? I quina història explica cada gràfica?', medal: 'Narrador/a de gràfiques', fn: ep2 },
+    { id: 'e3', s: 'S50', d: '2026-12-15', dl: 'dt 15/12', t: 'Juga i registra', desc: 'Juga 30 segons a «Caça monedes», mira la taula de les teves dades i la seva gràfica.', medal: 'Analista de partides', fn: ep3 },
+    { id: 'e4', s: 'S51', d: '2026-12-16', dl: 'dc 16/12', t: 'Dissenya el salt', desc: 'Mou els controls i fes que el salt superi els reptes. Connexió amb el Nivell 2.', medal: 'Dissenyador/a de salts', fn: ep4 },
+    { id: 'e5', s: 'S52', d: '2026-12-17', dl: 'dj 17/12', t: 'Dominó de gràfiques', desc: 'Memory per parelles: troba cada història amb la seva gràfica.', medal: 'Memòria de dades', fn: ep5 },
     { id: 'e7', s: 'S53', d: '2026-12-21', dl: 'dl 21/12', t: 'Enigma de Nadal', desc: 'Cinc cadenats amb tot el que hem après. Obre la caixa del codi secret!', medal: 'Enigma resolt', fn: ep7 }
   ];
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -76,7 +76,7 @@
       (DOCENT ? '<p class="small2">Mode docent: tots els episodis oberts.</p>' : '') + '</section><div class="eps">';
     EPS.forEach(function (e, k) {
       var o = open(e);
-      h += '<button class="ep' + (S.medals[e.id] ? ' got' : '') + '" data-k="' + k + '"' + (o ? '' : ' disabled') + '><span class="badge">EPISODI ' + (k + 1) + ' · ' + e.s + '</span>' +
+      h += '<button class="ep' + (S.medals[e.id] ? ' got' : '') + '" data-k="' + k + '"' + (o ? '' : ' disabled') + '><span class="badge">' + (e.pro ? 'PRÒLEG' : 'EPISODI ' + (EPS[0].pro ? k : k + 1)) + ' · ' + e.s + '</span>' +
         '<span class="et">' + e.t + '</span><span class="ed">' + e.desc + '</span><span class="es">' + (S.medals[e.id] ? '★ ' + e.medal : o ? 'Disponible · ' + e.dl : '🔒 S\'obre el ' + e.dl) + '</span></button>';
     });
     root.innerHTML = h + '</div>';
@@ -331,12 +331,12 @@
     draw();
   }
 
-  // Episodi 6 · Posa't al dia (llegeix el progrés del joc en aquest navegador)
+  // Pròleg (S47 · dc 9/12) · Posa't al dia (llegeix el progrés del joc en aquest navegador)
   function ep6(ep) {
     var DB = null; try { DB = JSON.parse(localStorage.getItem('cgs-mates4A-v1')); } catch (e) {}
     var p = DB && DB.current && DB.players ? DB.players[DB.current] : null;
     var NOMS = { N2: 'Nivell 2 · La física del salt', N3: 'Nivell 3 · La botiga i el llançament' };
-    var h = '<p>Abans de vacances, deixa el trimestre ben tancat. Aquesta llista llegeix el teu progrés del joc <b>en aquest navegador</b>.</p>';
+    var h = '<p>Abans de començar la Temporada 2, deixa el primer trimestre ben tancat. Aquesta llista llegeix el teu progrés del joc <b>en aquest navegador</b>.</p>';
     if (!p) h += '<div class="fbk ko">No trobo cap partida en aquest navegador. Obre <a href="temporada1.html">el joc</a> amb el teu nom i torna aquí.</div>';
     else {
       var m = p.missions || {}, pend = [];
