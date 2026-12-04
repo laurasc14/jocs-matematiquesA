@@ -156,6 +156,7 @@ Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 34
 - Les dates d'obertura són a cada `js/nivellN.js` (`obre: 20270111`…). A l'Inici, l'enllaç «🎮 Joc de la Temporada 2» s'activa l'11/1.
 - L'informe de l'Inici recull les dues temporades (les missions de la T2 surten al final de la taula, després de les de la T1).
 - Si una missió de l'altra temporada queda a mitges, no s'esborra: es reprèn quan s'hi torna.
+- La fase 5.8 («Quin model?») explica les segones diferències des de zero: el 2n exercici és sempre una quadràtica pas a pas, amb l'«escala» de diferències dibuixada. També ho explica l'Estudi (apartat 5.8).
 - La fase 4.5 fa servir les dades reals de Silksong del cas real (SteamCharts, consulta 4/12/2026), les mateixes del full «Silksong · Full de partida».
 
 ## Temporada 2 · Tràiler (després de la junta, 9–21/12)
@@ -201,7 +202,7 @@ Rondes d'exercicis barrejats d'un tema, amb el mateix sistema pas a pas, pistes 
 
 ### Mode docent
 
-Afegint `?docent` a l'adreça (`https://laurasc14.github.io/jocs-matematiquesA/temporada1.html?docent`) totes les missions queden desbloquejades, per revisar-les o projectar-les.
+Afegint `?docent` a l'adreça (`https://laurasc14.github.io/jocs-matematiquesA/temporada1.html?docent` o `…/temporada2.html?docent`) totes les missions queden desbloquejades, i a la T2 també els nivells que encara no s'han obert, per revisar-les o projectar-les.
 
 ### On es guarda el progrés
 
@@ -209,6 +210,7 @@ Al navegador de cada ordinador (`localStorage`). Si diversos alumnes fan servir 
 
 **Inici (temporades):** https://laurasc14.github.io/jocs-matematiquesA/
 **Joc de la Temporada 1:** https://laurasc14.github.io/jocs-matematiquesA/temporada1.html
+**Joc de la Temporada 2:** https://laurasc14.github.io/jocs-matematiquesA/temporada2.html (s'obre l'11/1)
 **Repositori:** https://github.com/laurasc14/jocs-matematiquesA
 
 ## Publicar-ho a GitHub Pages
