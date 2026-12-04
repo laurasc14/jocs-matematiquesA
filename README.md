@@ -126,6 +126,9 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 
 | Nivell | Fase | Missió | Sabers |
 |---|---|---|---|
+| **4 · Cas real: Silksong** (s'obre l'11/1 · sense boss) | 4.C1 | Llegeix la gràfica real | Variables, valors, màxim i mínim, on puja i on baixa (sessió dl 11/1) |
+| | 4.C2 | Quants jugadors perd per mes? | Variació i variació per mes (TVM) en intervals (dt 12/1) |
+| | 4.C3 | Percentatges i decisió | Índex i % de variació, màxim / mitjana, decidir amb dades i citar la font (dc 13/1) |
 | **4 · Les dades del joc** (s'obre l'11/1 · boss dl 1/2) | 1 | Quatre pantalles, una partida | Enunciat, taula, expressió i gràfica; variable discreta |
 | | 2 | Fins on arriba el mapa? | Domini i recorregut |
 | | 3 | Quan l'energia toca zero | Talls amb els eixos: f(0) i f(x) = 0 |
@@ -151,12 +154,13 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 | | 5 | Pendents i rampes | Pendent en % i norma de rampes del CTE (10 %, 8 %, 6 %) |
 | | BOSS | Boss del Nivell 6 | 5 exercicis · **200 XP** |
 
-Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 340 XP · N6 → 5 fases, boss 200 XP.
+Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 340 XP · N6 → 5 fases, boss 200 XP. El cas real de Silksong (4.C1–4.C3) és un bloc a part, abans del Nivell 4: no compta com a fase del N4 ni entra al boss.
 
 - Les dates d'obertura són a cada `js/nivellN.js` (`obre: 20270111`…). A l'Inici, l'enllaç «🎮 Joc de la Temporada 2» s'activa l'11/1.
 - L'informe de l'Inici recull les dues temporades (les missions de la T2 surten al final de la taula, després de les de la T1).
 - Si una missió de l'altra temporada queda a mitges, no s'esborra: es reprèn quan s'hi torna.
 - La fase 5.8 («Quin model?») explica les segones diferències des de zero: el 2n exercici és sempre una quadràtica pas a pas, amb l'«escala» de diferències dibuixada. També ho explica l'Estudi (apartat 5.8).
+- **Cas real Silksong** (`js/nivell4-cas.js`): tres missions de 4 exercicis que segueixen la fitxa 4.C de les sessions de l'11, 12 i 13/1 (mateixes preguntes, intervals A–D del full de càlcul i la decisió de l'estudi). Les dades són fixes (reals); el que canvia per alumne són els mesos i els intervals. Si es tornen a consultar les dades a SteamCharts, s'han de canviar les llistes `AV` i `MX` del principi del fitxer.
 - La fase 4.5 fa servir les dades reals de Silksong del cas real (SteamCharts, consulta 4/12/2026), les mateixes del full «Silksong · Full de partida».
 
 ## Temporada 2 · Tràiler (després de la junta, 9–21/12)
@@ -253,6 +257,7 @@ js/nivell1.js     missions del Nivell 1 (U1)
 js/nivell2.js     missions del Nivell 2 (U2)
 js/nivell3.js     missions del Nivell 3 (U3)
 js/nivell4.js     missions del Nivell 4 (funcions) i eines de gràfiques SVG de la T2
+js/nivell4-cas.js Nivell 4 · cas real: el llançament de Silksong (sessions 4.C1–4.C3)
 js/nivell5.js     missions del Nivell 5 (tipus de funcions)
 js/nivell6.js     missions del Nivell 6 (mesura)
 js/repas.js       fases de repàs: enters i fraccions (N0) i potències de fraccions (N1)

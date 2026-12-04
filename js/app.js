@@ -117,6 +117,7 @@
     return h + '</div></section>';
   }
   function dataTxt(n) { return +String(n).slice(6) + '/' + +String(n).slice(4, 6); }
+  function obreTxt(n) { var t = dataTxt(n); return 's\'obre ' + (/^(1|11)\//.test(t) ? 'l\'' : 'el ') + t; }   // «s'obre l'11/1», «s'obre el 2/2»
   function viewMap() {
     if (TEMP === 2) return viewMap2();
     var p = P(), h = hud();
@@ -173,12 +174,12 @@
     h += '<h2 class="part">Nivells</h2>';
     NV2.forEach(function (nv) {
       var obert = DOCENT || !nv.obre || avuiN() >= nv.obre;
-      h += '<section class="level' + (obert ? '' : ' soon') + '"><h2>' + nv.nom + '</h2><p class="sub">' + nv.sub + (obert ? '' : ' · <b>s\'obre el ' + dataTxt(nv.obre) + '</b>') + (nv.bossDia ? ' · boss a classe: ' + nv.bossDia : '') + '</p><div class="missions">';
+      h += '<section class="level' + (obert ? '' : ' soon') + '"><h2>' + nv.nom + '</h2><p class="sub">' + nv.sub + (obert ? '' : ' · <b>' + obreTxt(nv.obre) + '</b>') + (nv.bossDia ? ' · boss a classe: ' + nv.bossDia : '') + '</p><div class="missions">';
       nv.missions.forEach(function (m) {
         var idx = MISSIONS.indexOf(m), st = p.missions[m.id] || {}, open = unlocked(idx);
         h += '<button class="mission' + (m.boss ? ' boss' : '') + (st.done ? ' done' : '') + (open ? '' : ' locked') + '" data-id="' + m.id + '"' + (open ? '' : ' disabled') + '>' +
           '<span class="badge">' + badgeOf(m) + '</span><span class="mt">' + m.titol + '</span><span class="ms">' + m.sabers + '</span>' +
-          '<span class="mstate">' + (st.done ? '✔ Superada · ' + (st.best || 0) + ' / ' + (st.max || '?') + ' XP' : open ? (st.runs ? 'En curs' : 'Disponible') : obert ? '🔒 Bloquejada' : '🔒 S\'obre el ' + dataTxt(nv.obre)) + '</span></button>';
+          '<span class="mstate">' + (st.done ? '✔ Superada · ' + (st.best || 0) + ' / ' + (st.max || '?') + ' XP' : open ? (st.runs ? 'En curs' : 'Disponible') : obert ? '🔒 Bloquejada' : '🔒 ' + obreTxt(nv.obre).replace(/^s/, 'S')) + '</span></button>';
       });
       h += '</div></section>';
     });

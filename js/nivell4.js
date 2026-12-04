@@ -9,7 +9,7 @@
   // Gràfica de funció en SVG. o: x0, x1, y0, y1 (finestra) · sx, sy (quadrícula) · lx, ly (cada quant s'etiqueta)
   //   xl, yl (noms dels eixos) · lines: [{ pts: [[x, y]…], cls }] · fns: [{ f, a, b, cls }] · dots: [{ x, y, open, cls }] · extra: SVG en coordenades de la gràfica (funció X, Y)
   G.plot = function (o) {
-    var W = o.W || 380, H = o.H || 260, L = 42, R = 14, T = 16, B = 30;
+    var W = o.W || 380, H = o.H || 260, L = 42, R = 14, T = 16, B = o.xrot ? 46 : 30;
     var X = function (x) { return L + (x - o.x0) * (W - L - R) / (o.x1 - o.x0); };
     var Y = function (y) { return H - B - (y - o.y0) * (H - B - T) / (o.y1 - o.y0); };
     var sx = o.sx || 1, sy = o.sy || 1, lx = o.lx || sx, ly = o.ly || sy, id = 'c4p' + (++clipN);
@@ -19,7 +19,8 @@
     for (var x = Math.ceil(o.x0 / sx - 1e-9) * sx; x <= o.x1 + 1e-9; x += sx) {
       x = n6(x);
       s += '<line x1="' + X(x) + '" y1="' + Y(o.y0) + '" x2="' + X(x) + '" y2="' + Y(o.y1) + '" class="gl"/>';
-      if (Math.abs(x / lx - Math.round(x / lx)) < 1e-6 && (x !== ay || ax !== 0 || o.y0 === 0)) s += '<text x="' + X(x) + '" y="' + (Y(ax) + 15) + '" class="tick sm">' + fmt(x) + '</text>';
+      if (Math.abs(x / lx - Math.round(x / lx)) < 1e-6 && (x !== ay || ax !== 0 || o.y0 === 0)) s += o.xrot ? '<text x="' + X(x) + '" y="' + (Y(ax) + 12) + '" class="tick sm" style="text-anchor:end" transform="rotate(-45 ' + X(x) + ' ' + (Y(ax) + 12) + ')">' + (o.xfmt ? o.xfmt(x) : fmt(x)) + '</text>'
+                   : '<text x="' + X(x) + '" y="' + (Y(ax) + 15) + '" class="tick sm">' + (o.xfmt ? o.xfmt(x) : fmt(x)) + '</text>';
     }
     for (var y = Math.ceil(o.y0 / sy - 1e-9) * sy; y <= o.y1 + 1e-9; y += sy) {
       y = n6(y);
