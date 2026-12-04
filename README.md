@@ -67,7 +67,7 @@ Joc de fraccions i nombres (primària, repàs previ): joc-primaria.html. 5 fases
 
 - **Nivell 4 · Característiques de les funcions**: concepte i 4 representacions, domini i recorregut, talls amb els eixos, creixement i extrems, TVM, continuïtat.
 - **Nivell 5 · Tipus de funcions**: lineal i afí, rectes per dos punts, comparar tarifes, quadràtica (vèrtex, eix, talls), màxims i mínims, proporcionalitat inversa, exponencial, «Quin model?».
-- **Nivell 6 · Trigonometria bàsica**: Pitàgores, semblança i Tales, altures inaccessibles (ombres i mirall), pendents i angles, raons trigonomètriques, resolució de triangles rectangles i lectura sobre Eratòstenes i Aristarc.
+- **Nivell 6 · Mesura al món real**: Pitàgores (diagonals, distàncies, és rectangle?), semblança i escales (àrees ×k²), teorema de Tales, altures inaccessibles (ombres i mirall), pendents en % i norma de rampes del CTE, i lectura sobre Eratòstenes i Aristarc. Sense raons ni càlcul amb graus (és Matemàtiques A).
 
 Cada apartat enllaça amb la teoria de la Temporada 1 que cal repassar. A l'Inici apareix dins la Temporada 2 a partir del 9/12 (amb `?docent`, sempre). Adreça directa: `https://laurasc14.github.io/jocs-matematiquesA/estudi-2a.html`
 
@@ -76,7 +76,7 @@ Cada apartat enllaça amb la teoria de la Temporada 1 que cal repassar. A l'Inic
 Els formularis dels quaderns, en net: una taula per nivell amb *Concepte · La regla · Un exemple*, només el bàsic.
 
 - `formularis-1a.html`: nivells 0 a 3 (nombres reals, potències i radicals, polinomis, equacions, percentatges, interessos, inequacions i sistemes). A l'Inici, dins la Temporada 1.
-- `formularis-2a.html`: nivells 4 a 6 (característiques de les funcions, tipus de funcions i trigonometria bàsica). A l'Inici, dins la Temporada 2, a partir del 9/12.
+- `formularis-2a.html`: nivells 4 a 6 (característiques de les funcions, tipus de funcions i mesura). A l'Inici, dins la Temporada 2, a partir del 9/12.
 
 També s'hi arriba des del botó «🧾 Formularis» de cada apartat d'Estudi. En imprimir, cada nivell comença en una pàgina nova (T1: 4 pàgines; T2: 3).
 
@@ -103,7 +103,7 @@ També s'hi arriba des del botó «🧾 Formularis» de cada apartat d'Estudi. E
 `index.html` és la porta d'entrada. Primer l'alumne escriu el seu **nom i cognom** (o tria un jugador ja guardat en aquell ordinador) i després veu una targeta per temporada. El nom serveix per a totes les pàgines: el joc l'agafa directament i les preguntes ràpides l'escriuen sol al «Resum per a la profe». «Canvia de jugador» torna a aquesta pantalla.
 
 - **Temporada 1 · «El primer joc»** (1r trimestre): joc pas a pas (`temporada1.html`), Estudi i preguntes ràpides.
-- **Temporada 2 · «El joc creix»** (2a avaluació): tràiler de desembre i Estudi dels nivells 4 a 6 (s'obren el 9/12) i, al gener, el joc de la temporada.
+- **Temporada 2 · «El joc creix»** (2a avaluació · funcions, models i mesura): tràiler de desembre i Estudi dels nivells 4 a 6 (s'obren el 9/12) i, a partir de l'11/1, el joc de la temporada (`temporada2.html`).
 - **Temporada 3**: properament.
 
 Amb `?docent` (`index.html?docent`) es veu tot obert. Els enllaços antics `index.html#jugar=…` porten sols a la Temporada 1.
@@ -120,6 +120,44 @@ De dalt a baix:
 
 Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRENAMENT = ['N0', 'N1'];` a `js/app.js` (per exemple, afegeix-hi `'N2'` quan s'acabi el Nivell 2).
 
+## Temporada 2 · El joc (nivells 4 a 6)
+
+`temporada2.html`: el joc pas a pas de la 2a avaluació, amb el mateix motor que la Temporada 1 (pistes, XP, diari de procés i informe). Cada nivell s'obre el seu dia (amb `?docent`, tot obert) i dins del nivell les fases s'obren en ordre. El BOSS de cada nivell és un exercici de cada fase, sense pistes, i cal un 60 % dels XP. Totes les variants d'una fase tenen el mateix nombre de passos, per això l'XP màxim del BOSS és fix.
+
+| Nivell | Fase | Missió | Sabers |
+|---|---|---|---|
+| **4 · Les dades del joc** (s'obre l'11/1 · boss dl 1/2) | 1 | Quatre pantalles, una partida | Enunciat, taula, expressió i gràfica; variable discreta |
+| | 2 | Fins on arriba el mapa? | Domini i recorregut |
+| | 3 | Quan l'energia toca zero | Talls amb els eixos: f(0) i f(x) = 0 |
+| | 4 | Pujades, baixades i rècords | Creixement, decreixement, màxims i mínims absoluts i relatius |
+| | 5 | La velocitat del canvi | TVM amb unitats i interpretació (cas Silksong) |
+| | 6 | Salts i pantalles de càrrega | Continuïtat, salts i zones sense definir |
+| | 7 | Caça de bugs del N4 | Errors típics |
+| | BOSS | Boss del Nivell 4 | 7 exercicis · **260 XP** |
+| **5 · Els models del joc** (s'obre el 2/2 · boss dc 24/2) | 1 | La barra d'energia | Lineal i afí: pendent i ordenada a l'origen |
+| | 2 | Recta per dos punts | Pendent com a TVM i y = mx + n |
+| | 3 | Quin servidor contractem? | Dues tarifes afins: punt de tall i recomanació per trams |
+| | 4 | Laboratori del salt | Paràbola: vèrtex, zeros, eix; què fan a i b |
+| | 5 | Salta el mur! | Vèrtex amb −b/(2a) i altures en context |
+| | 6 | El preu òptim | Màxim d'una quadràtica (ingressos d'una skin) |
+| | 7 | Seguidors que es disparen | Exponencial amb percentatges |
+| | 8 | Quin model? | Diferències, quocients o productes; proporcionalitat inversa |
+| | 9 | Caça de bugs del N5 | Errors típics |
+| | BOSS | Boss del Nivell 5 | 9 exercicis · **340 XP** |
+| **6 · El mapa del joc** (s'obre el 25/2 · boss dc 10/3) | 1 | Pitàgores al món real | Diagonals de pantalles, distàncies al mapa, és rectangle? |
+| | 2 | Sprites, maquetes i plànols | Raó de semblança, escales, àrees ×k² |
+| | 3 | El teorema de Tales | Posició de Tales i segments proporcionals |
+| | 4 | Altures inaccessibles | Ombres i mirall |
+| | 5 | Pendents i rampes | Pendent en % i norma de rampes del CTE (10 %, 8 %, 6 %) |
+| | BOSS | Boss del Nivell 6 | 5 exercicis · **200 XP** |
+
+Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 340 XP · N6 → 5 fases, boss 200 XP.
+
+- Les dates d'obertura són a cada `js/nivellN.js` (`obre: 20270111`…). A l'Inici, l'enllaç «🎮 Joc de la Temporada 2» s'activa l'11/1.
+- L'informe de l'Inici recull les dues temporades (les missions de la T2 surten al final de la taula, després de les de la T1).
+- Si una missió de l'altra temporada queda a mitges, no s'esborra: es reprèn quan s'hi torna.
+- La fase 4.5 fa servir les dades reals de Silksong del cas real (SteamCharts, consulta 4/12/2026), les mateixes del full «Silksong · Full de partida».
+
 ## Temporada 2 · Tràiler (després de la junta, 9–21/12)
 
 `trailer.html`: un minijoc per sessió per a les sessions de desembre (S47–S53), d'exploració i **sense nota**. Cada episodi s'obre automàticament el seu dia (amb `?docent` s'obren tots) i dona una insígnia. Al mapa del joc la targeta «Temporada 2» apareix a partir del 9/12.
@@ -133,6 +171,8 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 | 4 · Dissenya el salt | S51 · dc 16/12 | Controls lliscants de h(t) = −5t² + vt + h₀ i 5 reptes (altura màxima, aterratge, mur, plataforma) |
 | 5 · Dominó de gràfiques | S52 · dj 17/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
 | 6 · Enigma de Nadal | S53 · dl 21/12 | Cinc cadenats amb continguts del trimestre; codi final 4 3 5 8 6 |
+
+**Passaport de la Temporada 2** (a la portada del tràiler): comptador «X de 7 insígnies» amb barra, i l'estat de les recompenses (5 insígnies → Comodí de gener; 7 → Saló de la fama del Classroom). No compta per a la nota; els episodis no es tornen a tancar.
 
 ## Mode repàs
 
@@ -174,7 +214,7 @@ Al navegador de cada ordinador (`localStorage`). Si diversos alumnes fan servir 
 ## Publicar-ho a GitHub Pages
 
 1. Repositori: `laurasc14/jocs-matematiquesA`.
-2. Puja-hi **tot el contingut d'aquesta carpeta** (`index.html`, `estudi.html`, `estudi-2a.html`, `recu-1a.html`, `recu-1a-solucions.html`, `escape.html`, `formularis-1a.html`, `formularis-2a.html`, `entrenament-1a.html`, `entrenament-2a.html`, `css/`, `js/`, `README.md`, `.nojekyll`) a l'arrel del repositori. Des de la web: *Add file → Upload files* i arrossega-ho tot.
+2. Puja-hi **tot el contingut d'aquesta carpeta** (`index.html`, `estudi.html`, `estudi-2a.html`, `recu-1a.html`, `recu-1a-solucions.html`, `escape.html`, `formularis-1a.html`, `formularis-2a.html`, `entrenament-1a.html`, `entrenament-2a.html`, `temporada2.html`, `trailer.html`, `css/`, `js/`, `README.md`, `.nojekyll`) a l'arrel del repositori. Des de la web: *Add file → Upload files* i arrossega-ho tot.
 3. Ves a *Settings → Pages*, a *Source* tria *Deploy from a branch*, branca `main` i carpeta `/ (root)`. Desa.
 4. Al cap d'un minut la pàgina serà a `https://laurasc14.github.io/jocs-matematiquesA/`.
    - Mode entrenament: `https://laurasc14.github.io/jocs-matematiquesA/entrenament-1a.html` i `…/entrenament-2a.html`
@@ -188,7 +228,7 @@ index.html        inici: tria de temporada (T1, T2, T3)
 temporada1.html   Temporada 1: el joc pas a pas (nivells 0–3, repàs, diari)
 joc-primaria.html repàs previ: joc de fraccions i nombres (primària), enllaçat a l'Inici i al mapa sota el Nivell 3
 estudi.html       apartat d'estudi: teoria de les unitats 0 a 3
-estudi-2a.html    apartat d'estudi de la Temporada 2: funcions i trigonometria (nivells 4 a 6)
+estudi-2a.html    apartat d'estudi de la Temporada 2: funcions, models i mesura (nivells 4 a 6)
 formularis-1a.html  formularis dels nivells 0 a 3
 formularis-2a.html  formularis dels nivells 4 a 6
 recu-1a.html      fitxa de fites mínimes de la 1a avaluació (prova trimestral i recuperació)
@@ -198,7 +238,8 @@ escape.html       escape room de repàs de la 1a avaluació (S42)
 js/escape-data.js  cadenats de l'escape room (claus en hash)
 js/escape.js      motor de l'escape room
 css/escape.css    estil de l'escape room
-trailer.html      Temporada 2 · tràiler de desembre (un minijoc per sessió)
+trailer.html      Temporada 2 · tràiler de desembre (un minijoc per sessió) i passaport
+temporada2.html   Temporada 2: el joc pas a pas (nivells 4–6, diari)
 entrenament-1a.html  mode entrenament · preguntes ràpides de la 1a avaluació
 entrenament-2a.html  mode entrenament · preguntes ràpides de la 2a avaluació
 css/estil.css     estil (capçalera verda, etiquetes FASE, mode fosc)
@@ -209,13 +250,16 @@ js/nivell0.js     missions del Nivell 0 (U0)
 js/nivell1.js     missions del Nivell 1 (U1)
 js/nivell2.js     missions del Nivell 2 (U2)
 js/nivell3.js     missions del Nivell 3 (U3)
+js/nivell4.js     missions del Nivell 4 (funcions) i eines de gràfiques SVG de la T2
+js/nivell5.js     missions del Nivell 5 (tipus de funcions)
+js/nivell6.js     missions del Nivell 6 (mesura)
 js/repas.js       fases de repàs: enters i fraccions (N0) i potències de fraccions (N1)
 js/mode-repas.js  mode repàs: rondes per tema (notació científica i la resta de temes)
 js/trailer.js     minijocs del tràiler de la Temporada 2
 js/app.js         motor del joc: mapa, passos, XP, diari i informe
 ```
 
-Per afegir un nivell nou (per exemple, funcions a la 2a avaluació) n'hi ha prou de crear `js/nivell4.js` amb el mateix format (`CGS.NIVELLS.push({...})`) i enllaçar-lo a `index.html` abans d'`app.js`.
+Per afegir un nivell nou n'hi ha prou de crear `js/nivellN.js` amb el mateix format (`CGS.NIVELLS.push({...})`, amb `temporada: 2` si és de la T2) i enllaçar-lo a la pàgina de la seva temporada i a `index.html` (per a l'informe) abans d'`app.js`.
 
 ---
 Docent: Laura · Corbatera Institut Escola

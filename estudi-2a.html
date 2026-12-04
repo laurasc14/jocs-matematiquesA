@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Estudi T2 · Corbatera Games Studio</title>
-  <meta name="description" content="Teoria de Matemàtiques A (4t ESO) de la 2a avaluació: característiques de les funcions, tipus de funcions i trigonometria bàsica.">
+  <meta name="description" content="Teoria de Matemàtiques A (4t ESO) de la 2a avaluació: característiques de les funcions, tipus de funcions i mesura (Pitàgores, semblança, Tales i pendents).">
   <link rel="stylesheet" href="css/estil.css">
   <link rel="stylesheet" href="css/estudi.css">
   <style>
@@ -41,7 +41,7 @@
     <div class="logo" aria-hidden="true">T2</div>
     <div>
       <h1>Corbatera Games Studio · Estudi de la Temporada 2</h1>
-      <p>Matemàtiques A · 4t ESO · Teoria de la 2a avaluació: funcions i trigonometria bàsica</p>
+      <p>Matemàtiques A · 4t ESO · Teoria de la 2a avaluació: funcions, models i mesura</p>
     </div>
   </header>
 
@@ -49,7 +49,7 @@
     <nav class="toc" aria-label="Índex">
       <a href="index.html" class="btn ghost sm" style="display:block;text-align:center;margin-bottom:6px">⌂ Inici</a><a href="estudi.html" class="btn ghost sm" style="display:block;text-align:center;margin-bottom:10px">📖 Estudi de la Temporada 1</a>
       <label for="cerca" class="small">Cerca a la teoria</label>
-      <input id="cerca" type="search" placeholder="Ex.: vèrtex, domini, sinus…" autocomplete="off">
+      <input id="cerca" type="search" placeholder="Ex.: vèrtex, domini, escala…" autocomplete="off">
       <h2>Índex</h2>
       <div id="tocl"></div>
       <div class="tools"><a class="btn ghost sm" href="formularis-2a.html">🧾 Formularis</a><button class="btn sm" onclick="window.print()">Imprimeix / PDF</button></div>
@@ -318,40 +318,96 @@
             </table></div>
             <p>Amb dades reals (que no encaixen exactament), representa els punts amb GeoGebra o el full de càlcul i tria el model que s'hi ajusta més.</p>
           </div>
+          <div class="prop">
+            <p><b>Les segones diferències, pas a pas.</b> Taula: x = 0, 1, 2, 3, 4 → y = 1, 2, 5, 10, 17.</p>
+            <ol>
+              <li><b>Primeres diferències</b>: resta cada valor de y menys l'anterior: 2 − 1 = <b>1</b>, 5 − 2 = <b>3</b>, 10 − 5 = <b>5</b>, 17 − 10 = <b>7</b>. No són iguals: <b>no</b> és afí.</li>
+              <li><b>Segones diferències</b>: ara fes el mateix amb la fila 1, 3, 5, 7 (no amb les y!): 3 − 1 = <b>2</b>, 5 − 3 = <b>2</b>, 7 − 5 = <b>2</b>. Són iguals: és <b>quadràtica</b>.</li>
+              <li><b>Predicció</b>: fes l'escala al revés. La propera primera diferència és 7 + 2 = 9, i la propera y és 17 + 9 = <b>26</b>.</li>
+            </ol>
+            <div class="tblwrap"><table class="tbl" style="margin:8px auto">
+              <tr><th>y</th><td>1</td><td></td><td>2</td><td></td><td>5</td><td></td><td>10</td><td></td><td>17</td><td></td><td>26</td></tr>
+              <tr><th>1es dif.</th><td></td><td>+1</td><td></td><td>+3</td><td></td><td>+5</td><td></td><td>+7</td><td></td><td>+9</td><td></td></tr>
+              <tr><th>2es dif.</th><td></td><td></td><td>+2</td><td></td><td>+2</td><td></td><td>+2</td><td></td><td>+2</td><td></td><td></td></tr>
+            </table></div>
+            <p><b>Per què?</b> En una recta, la y puja sempre el mateix a cada pas. En una paràbola, el que puja cada vegada <b>creix sempre el mateix</b>: com un personatge que cau i a cada segon va 10 m/s més de pressa. Per això les diferències no són iguals, però les seves diferències sí.</p>
+          </div>
+          <div class="warn2"><ul><li>Les segones diferències es calculen amb la fila de les <b>primeres diferències</b>, no amb les y.</li><li>Resta sempre «la de la dreta menys la de l'esquerra», també quan surten negatives.</li><li>Si les primeres diferències ja són iguals, no cal continuar: és afí.</li></ul></div>
         </article>
       </section>
 
       <!-- ===================================================== N6 ===================================================== -->
       <section class="unit" id="n6">
-        <header><span class="badge">NIVELL 6 · EL MAPA DEL JOC</span><h2>Nivell 6 · Trigonometria bàsica</h2><p>Pitàgores, semblança i Tales, pendents i angles, raons trigonomètriques i resolució de triangles rectangles</p></header>
+        <header><span class="badge">NIVELL 6 · EL MAPA DEL JOC</span><h2>Nivell 6 · Mesura al món real</h2><p>Pitàgores, semblança i escales, teorema de Tales, altures inaccessibles i pendents</p></header>
 
         <article class="topic" id="n6-pitagores">
-          <h3>6.1 El teorema de Pitàgores en context</h3>
-          <div class="def"><p>En un <b>triangle rectangle</b>, el quadrat de la hipotenusa és igual a la suma dels quadrats dels catets.</p></div>
-          <div class="prop"><p class="f">a² = b² + c² &nbsp;&nbsp;(a = hipotenusa)</p><p>Hipotenusa: a = √<span class="rad">b² + c²</span> · Catet: b = √<span class="rad">a² − c²</span></p></div>
-          <div class="ex">
-            <p class="st">Una escala de 5 m té el peu a 1,4 m de la paret. Fins a quina alçada arriba?<br>h = √<span class="rad">5² − 1,4²</span> = √<span class="rad">25 − 1,96</span> = √<span class="rad">23,04</span> = 4,8 m</p>
-            <p class="st">Distància al mapa entre (1, 2) i (7, 10): √<span class="rad">6² + 8²</span> = √<span class="rad">100</span> = 10 unitats</p>
+          <h3>6.1 Pitàgores al món real</h3>
+          <div class="def"><p>En un <b>triangle rectangle</b>, el quadrat de la hipotenusa (el costat més llarg, oposat al racó recte) és igual a la suma dels quadrats dels catets.</p></div>
+          <div class="prop">
+            <p class="f">a² = b² + c² &nbsp;&nbsp;(a = hipotenusa)</p>
+            <p>Hipotenusa: a = √<span class="rad">b² + c²</span> · Catet: b = √<span class="rad">a² − c²</span></p>
+            <p><b>És rectangle?</b> Agafa el costat més llarg a. Si a² = b² + c², el triangle és rectangle; si no, no ho és.</p>
           </div>
-          <div class="warn2"><ul><li>Per trobar un catet es <b>resta</b>, no es suma.</li><li>√<span class="rad">25 − 1,96</span> no és √<span class="rad">25</span> − √<span class="rad">1,96</span>.</li></ul></div>
+          <div class="two">
+            <div class="ex">
+              <p class="st"><b>Diagonal d'una pantalla</b> de 80 cm × 45 cm:<br>d = √<span class="rad">80² + 45²</span> = √<span class="rad">6 400 + 2 025</span> = √<span class="rad">8 425</span> ≈ 91,8 cm (unes 36 polzades, 1 polzada = 2,54 cm)</p>
+              <p class="st"><b>Distància al mapa</b> entre (1, 2) i (7, 10):<br>√<span class="rad">6² + 8²</span> = √<span class="rad">100</span> = 10 unitats</p>
+            </div>
+            <figure class="gfig"><svg viewBox="0 0 330 190" role="img" aria-label="Pantalla amb la diagonal">
+<rect x="30" y="20" width="240" height="135" class="bld"/><line x1="30" y1="155" x2="270" y2="20" class="cv2"/>
+<text x="150" y="174" class="tk" text-anchor="middle">80 cm</text><text x="276" y="92" class="tk">45 cm</text><text x="130" y="80" class="lb2">d</text>
+</svg><figcaption>La diagonal és la hipotenusa del triangle que formen l'amplada i l'alçada</figcaption></figure>
+          </div>
+          <div class="ex">
+            <p class="st"><b>Escala</b> de 5 m amb el peu a 1,4 m de la paret: h = √<span class="rad">5² − 1,4²</span> = √<span class="rad">23,04</span> = 4,8 m</p>
+            <p class="st"><b>És rectangle?</b> Un tros de mapa té costats 9, 12 i 15 m: 15² = 225 i 9² + 12² = 81 + 144 = 225 → sí, és rectangle.<br>Costats 6, 7 i 9: 9² = 81 i 6² + 7² = 85 → no és rectangle.</p>
+          </div>
+          <div class="warn2"><ul><li>Per trobar un catet es <b>resta</b>, no es suma.</li><li>√<span class="rad">25 − 1,96</span> no és √<span class="rad">25</span> − √<span class="rad">1,96</span>.</li><li>Per saber si és rectangle, el costat que va sol a l'esquerra és sempre el <b>més llarg</b>.</li></ul></div>
           <div class="practice"><a href="estudi.html#u2-pitagores">Repassa (Temporada 1): Pitàgores →</a></div>
         </article>
 
         <article class="topic" id="n6-semblanca">
-          <h3>6.2 Triangles semblants i teorema de Tales</h3>
+          <h3>6.2 Semblança i escales: sprites, maquetes i plànols</h3>
           <div class="def">
-            <p>Dos triangles són <b>semblants</b> si tenen els <b>angles iguals</b> i els <b>costats proporcionals</b>. El quocient entre costats corresponents és la <b>raó de semblança</b> k.</p>
-            <p>Dos triangles són semblants si tenen <b>dos angles iguals</b> (el tercer també ho serà, perquè sumen 180°).</p>
+            <p>Dues figures són <b>semblants</b> si tenen la mateixa forma: totes les longituds de l'una s'obtenen multiplicant les de l'altra pel mateix nombre k, la <b>raó de semblança</b>.</p>
+            <p class="f">k = <span class="frac"><span>longitud a la figura nova</span><span>longitud corresponent a l'original</span></span></p>
           </div>
           <div class="prop">
-            <p><b>Teorema de Tales</b>: si dues rectes es tallen per rectes paral·leles, els segments que s'hi determinen són proporcionals. En un triangle, una paral·lela a un costat forma un triangle petit semblant al gran (<b>posició de Tales</b>).</p>
+            <ul>
+              <li>Longituds (costats, perímetres, alçades): es multipliquen per <b>k</b>.</li>
+              <li>Àrees: es multipliquen per <b>k²</b>.</li>
+              <li>k &gt; 1: ampliació · k &lt; 1: reducció.</li>
+              <li><b>Escala 1 : n</b>: 1 unitat al plànol o a la maqueta són n unitats a la realitat. Realitat = plànol · n.</li>
+            </ul>
+          </div>
+          <div class="two">
+            <div class="ex">
+              <p class="st"><b>Sprite</b> de 32 × 32 px ampliat a 96 × 96 px:<br>k = <span class="frac"><span>96</span><span>32</span></span> = 3 → l'àrea es multiplica per 3² = 9 (1 024 px² → 9 216 px²)</p>
+              <p class="st"><b>Plànol</b> a escala 1 : 200. Una sala hi fa 4,5 cm × 3 cm:<br>4,5 · 200 = 900 cm = 9 m · 3 · 200 = 600 cm = 6 m → 54 m²</p>
+              <p class="st"><b>Maqueta</b> a escala 1 : 50 d'un escenari de 10 m: 1 000 cm : 50 = 20 cm</p>
+            </div>
+            <figure class="gfig"><svg viewBox="0 0 300 170" role="img" aria-label="Quadrat petit i quadrat ampliat amb k igual a 3">
+<rect x="20" y="110" width="40" height="40" class="bld"/><text x="40" y="164" class="tk" text-anchor="middle">1</text>
+<rect x="110" y="30" width="120" height="120" class="tri"/>
+<line x1="150" y1="30" x2="150" y2="150" class="dash"/><line x1="190" y1="30" x2="190" y2="150" class="dash"/><line x1="110" y1="70" x2="230" y2="70" class="dash"/><line x1="110" y1="110" x2="230" y2="110" class="dash"/>
+<text x="170" y="164" class="tk" text-anchor="middle">3</text><text x="250" y="95" class="lb2">× 9</text>
+</svg><figcaption>Costat × 3 → hi caben 9 quadrats petits: àrea × 3² = 9</figcaption></figure>
+          </div>
+          <div class="warn2"><ul><li>Si les longituds es multipliquen per 3, l'àrea <b>no</b> es multiplica per 3, sinó per 9.</li><li>Abans de dividir o multiplicar per l'escala, posa les dues mesures en la <b>mateixa unitat</b> (1 : 200 vol dir 1 cm → 200 cm).</li><li>k sempre en el mateix ordre: nova/original. Si ho gires, obtens 1/k.</li></ul></div>
+        </article>
+
+        <article class="topic" id="n6-tales">
+          <h3>6.3 El teorema de Tales</h3>
+          <div class="prop">
+            <p><b>Teorema de Tales</b>: si dues rectes es tallen per rectes <b>paral·leles</b>, els segments que s'hi determinen són <b>proporcionals</b>.</p>
+            <p>En un triangle, una paral·lela a un costat forma un triangle petit semblant al gran: és la <b>posició de Tales</b>.</p>
             <p class="f"><span class="frac"><span>AB</span><span>AD</span></span> = <span class="frac"><span>AC</span><span>AE</span></span> = <span class="frac"><span>BC</span><span>DE</span></span></p>
           </div>
           <div class="two">
             <div class="ex">
               <p>A la figura, AB = 4, BD = 2 (AD = 6) i AC = 5. Quant fa AE?</p>
               <p class="st"><span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>5</span><span>AE</span></span> → AE = <span class="frac"><span>6 · 5</span><span>4</span></span> = 7,5</p>
-              <p>Un sprite de 3, 4 i 5 cm s'escala amb k = 2,5: els costats nous fan 7,5, 10 i 12,5 cm (els angles no canvien).</p>
+              <p>Si BC = 3, el costat paral·lel gran fa DE = 3 · <span class="frac"><span>6</span><span>4</span></span> = 4,5 (la raó de semblança és k = 1,5).</p>
             </div>
             <figure class="gfig"><svg viewBox="0 0 330 210" role="img" aria-label="Triangles en posició de Tales">
 <polyline points="30,180 300,180" class="thin"/><polyline points="30,180 228,45" class="thin"/>
@@ -361,98 +417,66 @@
 <text x="80" y="174" class="tk">4</text><text x="176" y="174" class="tk">2</text><text x="70" y="128" class="tk">5</text><text x="172" y="72" class="tk">?</text>
 </svg><figcaption>BC ∥ DE: els triangles ABC i ADE són semblants (posició de Tales)</figcaption></figure>
           </div>
-          <div class="warn2"><ul><li>Compara costats <b>corresponents</b> (els que són oposats a angles iguals), i sempre en el mateix ordre: petit/gran = petit/gran.</li><li>AD és el segment sencer (4 + 2 = 6), no només el tros de 2.</li></ul></div>
+          <div class="ex">
+            <p class="st"><b>Carrers paral·lels</b> del mapa tallen dues avingudes. A la primera avinguda, els trams fan 30 m i 50 m; a la segona, el primer tram fa 45 m. Quant fa el segon?<br><span class="frac"><span>30</span><span>50</span></span> = <span class="frac"><span>45</span><span>x</span></span> → x = <span class="frac"><span>50 · 45</span><span>30</span></span> = 75 m</p>
+          </div>
+          <div class="warn2"><ul><li>Compara segments <b>corresponents</b>, sempre en el mateix ordre: petit/gran = petit/gran.</li><li>AD és el segment sencer (4 + 2 = 6), no només el tros de 2.</li><li>Tales només funciona si les rectes són <b>paral·leles</b>.</li></ul></div>
         </article>
 
         <article class="topic" id="n6-altures">
-          <h3>6.3 Mesurar altures inaccessibles</h3>
+          <h3>6.4 Mesurar altures inaccessibles</h3>
           <div class="prop">
             <ul>
-              <li><b>Mètode de les ombres</b>: a la mateixa hora, els raigs de sol arriben paral·lels. Un pal i l'edifici, amb les seves ombres, formen triangles semblants: <span class="frac"><span>h</span><span>ombra edifici</span></span> = <span class="frac"><span>alçada pal</span><span>ombra pal</span></span>.</li>
-              <li><b>Mètode del mirall</b>: posem un mirall a terra i ens movem fins a veure-hi el cim. Els angles d'incidència i de reflexió són iguals → triangles semblants: <span class="frac"><span>h</span><span>distància mirall–objecte</span></span> = <span class="frac"><span>alçada dels ulls</span><span>distància persona–mirall</span></span>.</li>
+              <li><b>Mètode de les ombres</b>: a la mateixa hora, els raigs de sol arriben paral·lels. Un pal i l'edifici, amb les seves ombres, formen triangles en posició de Tales: <span class="frac"><span>h</span><span>ombra edifici</span></span> = <span class="frac"><span>alçada pal</span><span>ombra pal</span></span>.</li>
+              <li><b>Mètode del mirall</b>: posem un mirall a terra i ens apartem fins a veure-hi el cim. El raig de llum rebota al mirall com una pilota a terra, i els dos triangles (persona–mirall i objecte–mirall) són semblants: <span class="frac"><span>h</span><span>distància mirall–objecte</span></span> = <span class="frac"><span>alçada dels ulls</span><span>distància persona–mirall</span></span>.</li>
             </ul>
           </div>
-          <figure class="gfig"><svg viewBox="0 0 350 200" role="img" aria-label="Mètode de les ombres">
+          <div class="two">
+            <figure class="gfig"><svg viewBox="0 0 350 200" role="img" aria-label="Mètode de les ombres">
 <line x1="10" y1="170" x2="345" y2="170" class="thin"/>
 <line x1="40" y1="170" x2="40" y2="140" class="cv2"/><line x1="40" y1="140" x2="80" y2="170" class="dash"/>
 <text x="20" y="160" class="tk">1,5</text><text x="52" y="186" class="tk">2</text>
 <rect x="150" y="50" width="26" height="120" class="bld"/><line x1="176" y1="50" x2="336" y2="170" class="dash"/>
 <text x="130" y="112" class="tk">h</text><text x="250" y="186" class="tk">16</text>
 <text x="200" y="30" class="lb">☀ raigs de sol paral·lels</text>
-</svg><figcaption>Pal i edifici fan ombres amb el mateix angle → triangles semblants</figcaption></figure>
+</svg><figcaption>Ombres: els raigs paral·lels formen triangles semblants</figcaption></figure>
+            <figure class="gfig"><svg viewBox="0 0 350 200" role="img" aria-label="Mètode del mirall">
+<line x1="10" y1="170" x2="345" y2="170" class="thin"/>
+<line x1="40" y1="170" x2="40" y2="130" class="cv2"/><circle cx="40" cy="130" r="4" class="pt"/>
+<rect x="104" y="166" width="22" height="4" class="pt"/><line x1="40" y1="130" x2="115" y2="168" class="dash"/><line x1="115" y1="168" x2="310" y2="66" class="dash"/>
+<line x1="310" y1="170" x2="310" y2="66" class="cv"/>
+<text x="16" y="152" class="tk">1,6</text><text x="70" y="186" class="tk">2</text><text x="205" y="186" class="tk">7,5</text><text x="318" y="122" class="tk">h</text><text x="96" y="160" class="lb">M</text>
+</svg><figcaption>Mirall M: els ulls i el cim es veuen pel mateix punt del mirall</figcaption></figure>
+          </div>
           <div class="ex">
             <p class="st">Ombres: un pal d'1,5 m fa una ombra de 2 m i l'edifici, de 16 m → <span class="frac"><span>h</span><span>16</span></span> = <span class="frac"><span>1,5</span><span>2</span></span> → h = 12 m</p>
             <p class="st">Mirall: ulls a 1,6 m, persona a 2 m del mirall i mirall a 7,5 m de l'arbre → <span class="frac"><span>h</span><span>7,5</span></span> = <span class="frac"><span>1,6</span><span>2</span></span> → h = 6 m</p>
           </div>
+          <div class="warn2"><ul><li>Al mètode del mirall es fa servir l'alçada dels <b>ulls</b>, no l'alçada de la persona.</li><li>Les ombres s'han de mesurar a la <b>mateixa hora</b>; si no, els raigs no són paral·lels.</li></ul></div>
         </article>
 
         <article class="topic" id="n6-pendent">
-          <h3>6.4 Pendents i angles d'inclinació</h3>
+          <h3>6.5 Pendents i rampes</h3>
           <div class="def"><p>El <b>pendent</b> d'una rampa és el que puja per cada unitat que s'avança en horitzontal. En percentatge: quants metres puja per cada 100 m horitzontals.</p></div>
           <div class="prop">
             <p class="f">pendent = <span class="frac"><span>desnivell (vertical)</span><span>distància horitzontal</span></span> &nbsp;·&nbsp; pendent (%) = pendent · 100</p>
-            <p>L'<b>angle d'inclinació</b> α es troba amb la calculadora (en mode <b>DEG</b>): α = tan<sup>−1</sup>(pendent) (tecles SHIFT + tan).</p>
+            <p>És el mateix pendent m de les rectes del Nivell 5: la recta y = 0,08x puja 0,08 m per cada metre → 8 %.</p>
+            <p><b>Norma de rampes (CTE)</b> per a itineraris accessibles: el pendent màxim depèn de la longitud de la rampa.</p>
+            <div class="tblwrap"><table class="tbl"><tr><th>Longitud de la rampa</th><td>menys de 3 m</td><td>de 3 m a menys de 6 m</td><td>6 m o més</td></tr><tr><th>Pendent màxim</th><td>10 %</td><td>8 %</td><td>6 %</td></tr></table></div>
           </div>
           <div class="ex">
-            <p class="st">Una rampa del mapa puja 1,2 m en 15 m horitzontals:<br>pendent = <span class="frac"><span>1,2</span><span>15</span></span> = 0,08 → 8 %<br>α = tan<sup>−1</sup>(0,08) ≈ 4,57°</p>
-            <p>És el mateix pendent m de les rectes del Nivell 5: una recta y = 0,08x té un pendent del 8 %.</p>
+            <p class="st">Una rampa del mapa puja 1,2 m en 15 m horitzontals: pendent = <span class="frac"><span>1,2</span><span>15</span></span> = 0,08 → 8 %. Com que fa 15 m (6 m o més), el màxim és el 6 %: <b>no compleix</b>.</p>
+            <p class="st">Una entrada té un esglaó de 0,4 m. Quina rampa cal?<br>Al 10 %: 0,4 : 0,10 = 4 m → però 4 m ja no és «menys de 3 m» ✘<br>Al 8 %: 0,4 : 0,08 = 5 m → és entre 3 i 6 m ✔ → <b>rampa de 5 m</b></p>
           </div>
-          <div class="warn2"><ul><li>Un pendent del 100 % no és vertical: vol dir que puja tant com avança (45°).</li><li>Es divideix per la distància <b>horitzontal</b>, no per la longitud de la rampa.</li></ul></div>
-        </article>
-
-        <article class="topic" id="n6-raons">
-          <h3>6.5 Raons trigonomètriques d'un angle agut</h3>
-          <div class="def"><p>En un triangle rectangle, per a un angle agut α:</p>
-            <ul>
-              <li><b>sinus</b>: sin α = <span class="frac"><span>catet oposat</span><span>hipotenusa</span></span></li>
-              <li><b>cosinus</b>: cos α = <span class="frac"><span>catet contigu</span><span>hipotenusa</span></span></li>
-              <li><b>tangent</b>: tan α = <span class="frac"><span>catet oposat</span><span>catet contigu</span></span></li>
-            </ul>
-            <p>Només depenen de l'angle, no de la mida del triangle (perquè tots els triangles rectangles amb l'angle α són semblants).</p>
-          </div>
-          <div class="two">
-            <figure class="gfig"><svg viewBox="0 0 330 220" role="img" aria-label="Triangle rectangle amb angle alfa">
-<polygon points="30,190 280,190 280,40" class="tri"/>
-<polyline points="266,190 266,176 280,176" class="thin"/>
-<path d="M 72 190 A 42 42 0 0 0 66.5 168.5" class="thin"/><text x="78" y="182" class="lb">α</text>
-<text x="140" y="208" class="lb3" text-anchor="middle">catet contigu a α</text>
-<text x="290" y="120" class="lb2">catet</text><text x="290" y="136" class="lb2">oposat</text>
-<text x="128" y="104" class="lb" transform="rotate(-31 128 104)">hipotenusa</text>
-</svg><figcaption>La hipotenusa és el costat oposat a l'angle recte (el més llarg)</figcaption></figure>
-            <div class="prop">
-              <ul>
-                <li>sin α i cos α estan entre 0 i 1 (els catets són més curts que la hipotenusa).</li>
-                <li>tan α és el pendent.</li>
-                <li>Calculadora en mode <b>DEG</b>: sin 30 = 0,5.</li>
-                <li>Per trobar l'angle: sin<sup>−1</sup>, cos<sup>−1</sup> o tan<sup>−1</sup> (SHIFT + la tecla).</li>
-              </ul>
-            </div>
-          </div>
-          <div class="ex">
-            <p class="st">Triangle de catets 3 i 4 i hipotenusa 5. Per a l'angle α oposat al catet 3:<br>sin α = <span class="frac"><span>3</span><span>5</span></span> = 0,6 · cos α = <span class="frac"><span>4</span><span>5</span></span> = 0,8 · tan α = <span class="frac"><span>3</span><span>4</span></span> = 0,75<br>α = sin<sup>−1</sup>(0,6) ≈ 36,87°</p>
-          </div>
-          <div class="warn2"><ul><li>«Oposat» i «contigu» depenen de l'angle que mires: canvien si mires l'altre angle agut.</li><li>Si la calculadora dona sin 30 = −0,988…, està en radians (RAD): posa-la en DEG.</li></ul></div>
-        </article>
-
-        <article class="topic" id="n6-resoldre">
-          <h3>6.6 Resolució de triangles rectangles</h3>
-          <div class="def"><p><b>Resoldre</b> un triangle rectangle és trobar tots els costats i angles a partir de dues dades (almenys una ha de ser un costat).</p></div>
-          <div class="prop">
-            <ol><li>Fes un dibuix i marca l'angle recte, l'angle conegut i què és cada costat (hipotenusa, oposat, contigu).</li><li>Tria la raó que relaciona el que saps amb el que busques.</li><li>Aïlla i calcula. L'altre angle agut: 90° − α. L'últim costat: Pitàgores o una altra raó.</li><li>Comprova que el resultat tingui sentit (la hipotenusa és el costat més llarg).</li></ol>
-          </div>
-          <div class="ex">
-            <p class="st"><b>Escala</b> de 6 m recolzada a la paret amb un angle de 70° amb el terra:<br>alçada = 6 · sin 70° ≈ 5,64 m · peu = 6 · cos 70° ≈ 2,05 m · angle amb la paret = 20°</p>
-            <p class="st"><b>Angle de la càmera</b>: una càmera a 12 m d'alçada enfoca un punt del terra a 20 m (en horitzontal):<br>tan α = <span class="frac"><span>12</span><span>20</span></span> = 0,6 → α = tan<sup>−1</sup>(0,6) ≈ 31,0° per sota de l'horitzontal</p>
-            <p class="st"><b>Rampa</b> de 8 m de llarg que puja 1 m: sin α = <span class="frac"><span>1</span><span>8</span></span> = 0,125 → α ≈ 7,18°</p>
-          </div>
-          <div class="warn2"><ul><li>Si l'incògnita és a baix (x = 12 / tan 31°), cal <b>dividir</b>, no multiplicar.</li><li>Arrodoneix només al final; fes servir els valors de la calculadora sense retallar-los entremig.</li></ul></div>
+          <div class="warn2"><ul><li>Es divideix per la distància <b>horitzontal</b>, no per la longitud inclinada de la rampa.</li><li>Un pendent del 100 % no és vertical: vol dir que puja tant com avança.</li><li>Posa el desnivell i la distància en la <b>mateixa unitat</b> (40 cm = 0,4 m).</li></ul></div>
+          <div class="practice"><a href="#n5-afi">Repassa: el pendent de y = mx + n →</a></div>
         </article>
 
         <article class="topic" id="n6-historia">
-          <h3>6.7 Com es va mesurar la Terra i el cel</h3>
+          <h3>6.6 Com es va mesurar la Terra i el cel</h3>
           <div class="lect">
-            <p><b>Eratòstenes</b> (segle III aC) va saber que a Siene, al migdia del solstici d'estiu, el Sol no feia ombra (queia vertical). El mateix dia, a Alexandria, uns 800 km més al nord, un pal feia una ombra amb un angle de 7,2°. Com que 7,2° és <span class="frac"><span>1</span><span>50</span></span> de 360°, la distància entre les dues ciutats era <span class="frac"><span>1</span><span>50</span></span> de la volta a la Terra: 50 · 800 = 40 000 km. El valor real és d'uns 40 000 km!</p>
-            <p><b>Aristarc de Samos</b> (segle III aC) va pensar que quan veiem exactament mitja Lluna, el triangle Terra–Lluna–Sol és rectangle a la Lluna. Va mesurar l'angle a la Terra entre la Lluna i el Sol: uns 87°. Aleshores, cos 87° ≈ 0,05 = <span class="frac"><span>distància Terra–Lluna</span><span>distància Terra–Sol</span></span>: el Sol era unes 20 vegades més lluny que la Lluna. La idea era bona, però l'angle real és 89,85° i el Sol és unes 400 vegades més lluny: un error petit en l'angle dona un error molt gran en el resultat.</p>
+            <p><b>Eratòstenes</b> (segle III aC) va saber que a Siene, al migdia del solstici d'estiu, el Sol no feia ombra: els raigs queien verticals. El mateix dia i a la mateixa hora, a Alexandria, uns 800 km més al nord, un pal sí que feia ombra: els raigs hi arribaven inclinats una <b>cinquantena part d'una volta sencera</b>. Va raonar amb una proporció: si la inclinació és <span class="frac"><span>1</span><span>50</span></span> de volta, els 800 km de Siene a Alexandria també són <span class="frac"><span>1</span><span>50</span></span> de la volta a la Terra: 50 · 800 = 40 000 km. El valor real és d'uns 40 000 km!</p>
+            <p><b>Aristarc de Samos</b> (segle III aC) va pensar que, quan veiem exactament mitja Lluna, el triangle Terra–Lluna–Sol té el racó recte a la Lluna. Va dibuixar aquest triangle <b>a escala</b>, tan obert a la Terra com ho veia ell, i va comparar-ne els costats, com fem amb els triangles semblants: el Sol li sortia unes 20 vegades més lluny que la Lluna. La idea era bona, però el seu dibuix tenia una petita imprecisió en l'obertura a la Terra; en realitat el Sol és unes 400 vegades més lluny. Un error petit en el dibuix dona un error molt gran en el resultat.</p>
           </div>
         </article>
       </section>

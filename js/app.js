@@ -14,9 +14,13 @@
   function P() { return DB.players[DB.current]; }
 
   var MISSIONS = [];
-  CGS.NIVELLS.forEach(function (nv) { nv.missions.forEach(function (m) { m.nivell = nv; MISSIONS.push(m); }); });
+  // Temporada de la pàgina: temporada2.html posa CGS.TEMPORADA = 2 (per defecte, 1)
+  var TEMP = CGS.TEMPORADA || 1;
+  var NV1 = CGS.NIVELLS.filter(function (nv) { return (nv.temporada || 1) === 1; }), NV2 = CGS.NIVELLS.filter(function (nv) { return nv.temporada === 2; });
+  NV1.forEach(function (nv) { nv.missions.forEach(function (m) { m.nivell = nv; MISSIONS.push(m); }); });
   if (CGS.REPAS) CGS.REPAS.missions.forEach(function (m) { m.nivell = CGS.REPAS; MISSIONS.push(m); });
   if (CGS.RECU) CGS.RECU.missions.forEach(function (m) { m.nivell = CGS.RECU; MISSIONS.push(m); });
+  NV2.forEach(function (nv) { nv.missions.forEach(function (m) { m.nivell = nv; MISSIONS.push(m); }); });
   function badgeOf(m) { return m.recu ? 'FITA ' + m.fita : m.repas ? 'REPÀS' : m.boss ? 'BOSS' : 'FASE ' + m.fase; }
   function mById(id) { return MISSIONS.filter(function (m) { return m.id === id; })[0]; }
 
@@ -42,6 +46,7 @@
   function totalXP(p) { return missionXP(p) + trainXP(); }
   function unlocked(idx) {
     if (DOCENT || MISSIONS[idx].repas || MISSIONS[idx].recu || MISSIONS[idx].nivell.entrenament) return true;
+    if (MISSIONS[idx].nivell.obre && avuiN() < MISSIONS[idx].nivell.obre) return false;   // nivells de la T2: s'obren el seu dia
     // Cada nivell s'obre per la seva fase 1; dins del nivell, les fases van en ordre
     for (var i = 0; i < idx; i++) {
       if (MISSIONS[i].nivell !== MISSIONS[idx].nivell) continue;
@@ -111,7 +116,9 @@
     });
     return h + '</div></section>';
   }
+  function dataTxt(n) { return +String(n).slice(6) + '/' + +String(n).slice(4, 6); }
   function viewMap() {
+    if (TEMP === 2) return viewMap2();
     var p = P(), h = hud();
     if (DOCENT) h += '<p class="docent">Mode docent: totes les missions desbloquejades.</p>';
     if (NOTICE) { h += '<p class="warn">' + NOTICE + '</p>'; NOTICE = ''; }
@@ -156,6 +163,34 @@
     window.scrollTo(0, 0);
   }
 
+  // Mapa de la Temporada 2 (temporada2.html): nivells 4 a 6, cadascun s'obre el seu dia
+  function viewMap2() {
+    var p = P(), q = DOCENT ? '?docent' : '', h = hud();
+    if (DOCENT) h += '<p class="docent">Mode docent: totes les missions desbloquejades.</p>';
+    if (NOTICE) { h += '<p class="warn">' + NOTICE + '</p>'; NOTICE = ''; }
+    h += '<a class="card estudi-link" href="estudi-2a.html"><span class="badge tr">ESTUDI</span> <b>Teoria de la Temporada 2</b> · Funcions, models i mesura: definicions, exemples resolts i errors típics. També hi tens els <b>formularis</b>, que pots fer servir als bosses. →</a>';
+    h += '<a class="card estudi-link t2link" href="trailer.html' + q + '"><span class="badge tr">TRÀILER</span> <b>Tràiler «El joc creix»</b> · Els minijocs de desembre i el teu passaport d\'insígnies. →</a>';
+    h += '<h2 class="part">Nivells</h2>';
+    NV2.forEach(function (nv) {
+      var obert = DOCENT || !nv.obre || avuiN() >= nv.obre;
+      h += '<section class="level' + (obert ? '' : ' soon') + '"><h2>' + nv.nom + '</h2><p class="sub">' + nv.sub + (obert ? '' : ' · <b>s\'obre el ' + dataTxt(nv.obre) + '</b>') + (nv.bossDia ? ' · boss a classe: ' + nv.bossDia : '') + '</p><div class="missions">';
+      nv.missions.forEach(function (m) {
+        var idx = MISSIONS.indexOf(m), st = p.missions[m.id] || {}, open = unlocked(idx);
+        h += '<button class="mission' + (m.boss ? ' boss' : '') + (st.done ? ' done' : '') + (open ? '' : ' locked') + '" data-id="' + m.id + '"' + (open ? '' : ' disabled') + '>' +
+          '<span class="badge">' + badgeOf(m) + '</span><span class="mt">' + m.titol + '</span><span class="ms">' + m.sabers + '</span>' +
+          '<span class="mstate">' + (st.done ? '✔ Superada · ' + (st.best || 0) + ' / ' + (st.max || '?') + ' XP' : open ? (st.runs ? 'En curs' : 'Disponible') : obert ? '🔒 Bloquejada' : '🔒 S\'obre el ' + dataTxt(nv.obre)) + '</span></button>';
+      });
+      h += '</div></section>';
+    });
+    h += '<section class="card tools"><h3>Diari de procés</h3><p class="small">Tot el que has fet, pas a pas, amb els intents i les pistes. L\'informe (Temporada 1 i Temporada 2 junts) es descarrega des de l\'Inici.</p>' +
+      '<div class="row"><button class="btn" id="diari">Mira el diari</button><a class="btn" href="index.html#informes">Informes (a l\'Inici)</a><a class="btn ghost" href="temporada1.html' + q + '">Joc de la Temporada 1</a><button class="btn ghost" id="out">Canvia de jugador</button></div></section>';
+    app.innerHTML = h;
+    [].forEach.call(document.querySelectorAll('button.mission:not([disabled])'), function (b) { b.onclick = function () { startMission(b.dataset.id); }; });
+    document.getElementById('diari').onclick = viewDiari;
+    document.getElementById('out').onclick = function () { DB.current = null; save(); location.href = 'index.html'; };
+    window.scrollTo(0, 0);
+  }
+
   // ======================= MISSIÓ =======================
   var S = null; // estat de la partida en curs
   function startMission(id, forceNew) {
@@ -184,7 +219,7 @@
       '<div><span class="badge' + (m.recu ? ' fi' : m.repas ? ' rp' : '') + '">' + badgeOf(m) + '</span> <b>' + m.titol + '</b> <span class="small">· ' + m.nivell.nom + '</span></div>' +
       '<div class="small">Exercici ' + (c.ex + 1) + ' / ' + S.exs.length + ' · ' + c.xp + ' XP en aquesta partida</div></div>';
     h += '<div class="progress">' + S.exs.map(function (x, i) { return '<span class="' + (i < c.ex ? 'ok' : i === c.ex ? 'now' : '') + '"></span>'; }).join('') + '</div>';
-    h += '<details class="theory"' + (c.ex === 0 && c.step === 0 && !m.boss ? ' open' : '') + '><summary>☰ Recuadre de teoria</summary><div>' + m.teoria + ((ESTUDI[m.id] || m.estudi) ? '<p class="small"><a href="estudi.html#' + (ESTUDI[m.id] || m.estudi) + '" target="_blank" rel="noopener">Teoria completa d\'aquest tema →</a></p>' : '') + '</div></details>';
+    h += '<details class="theory"' + (c.ex === 0 && c.step === 0 && !m.boss ? ' open' : '') + '><summary>☰ Recuadre de teoria</summary><div>' + m.teoria + ((ESTUDI[m.id] || m.estudi) ? '<p class="small"><a href="' + (m.nivell.estudiFile || 'estudi.html') + '#' + (ESTUDI[m.id] || m.estudi) + '" target="_blank" rel="noopener">Teoria completa d\'aquest tema →</a></p>' : '') + '</div></details>';
     h += '<section class="card ex"><h3>' + e.title + '</h3><div class="ctx">' + e.ctx + '</div>' + (e.fig ? '<div class="figwrap">' + e.fig + '</div>' : '') + '<ol class="steps">';
     e.steps.forEach(function (st, i) {
       var lg = L.steps[i];
@@ -445,8 +480,9 @@
   load();
   if (DB.current && DB.players[DB.current]) {
     var p = P();
-    if (p.cur && !mById(p.cur.mid)) p.cur = null;
-    if (PENDING) { jumpTo(PENDING); PENDING = null;    } else if (GORECU) { p.cur = null; viewMap(); var rc = document.getElementById('recu'); if (rc) rc.scrollIntoView(); } else if (p.cur) { startMission(p.cur.mid); } else viewMap();
+    // Cada pàgina només carrega els nivells de la seva temporada: si la partida a mitges és de l'altra, es deixa per a quan s'hi torni
+    var curHere = p.cur && mById(p.cur.mid) ? p.cur : null;
+    if (PENDING) { jumpTo(PENDING); PENDING = null;    } else if (GORECU) { p.cur = null; viewMap(); var rc = document.getElementById('recu'); if (rc) rc.scrollIntoView(); } else if (curHere) { startMission(curHere.mid); } else viewMap();
   } else viewStart();
   CGS._debug = { DB: function () { return DB; }, exercises: exercises, MISSIONS: MISSIONS };
 })(CGS);

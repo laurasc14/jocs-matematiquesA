@@ -178,3 +178,36 @@ a.quickcard { text-decoration: none; border-color: #1f5c66; }
 .mission.recucard { border-color: #8e2a5c; }
 .mission.recucard.done { background: #f8e8f0; }
 @media (prefers-color-scheme: dark) { .badge.fi { background: #b0457a; } .card.recu, .mission.recucard { border-color: #b0457a; } .mission.recucard.done { background: #3a1a2a; } }
+
+/* Temporada 2 · gràfiques de funcions i figures de mesura */
+.top.t2 { background: linear-gradient(90deg, #2e7d32, #1f5c66); }
+.top.t2 .logo { color: #1f5c66; }
+.fig.fn { max-width: 420px; width: 100%; }
+.opt .fig.fn { max-width: 230px; }
+.fig .cvA { fill: none; stroke: #1e88e5; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.fig .cvB { fill: none; stroke: #d84315; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
+.fig .dsh { stroke-dasharray: 6 4; fill: none; stroke: var(--muted); stroke-width: 1.6; }
+.fig .cvB.dsh { stroke: #d84315; stroke-width: 2.2; }
+.fig .dsh2 { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.fig .dfill { fill: #1e88e5; }
+.fig .dopen { fill: var(--card); stroke: #1e88e5; stroke-width: 2.5; }
+.fig .gold { fill: var(--gold); stroke: var(--card); stroke-width: 1.5; }
+.fig .lbl { fill: var(--muted); font-size: 11px; }
+.fig .zona { fill: var(--line); opacity: .55; }
+.fig .mur { fill: #8d6e63; }
+.fig .shape { fill: var(--green-l); stroke: var(--ink); stroke-width: 2; }
+.fig .thin { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.fig .txt { fill: var(--ink); font-size: 13px; font-weight: 700; }
+.fig .txt2 { fill: #1e88e5; font-size: 13px; font-weight: 700; }
+.fig .tk2 { fill: var(--ink); font-size: 12px; }
+table.t2t { border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+.t2t th, .t2t td { border: 1px solid var(--line); padding: 4px 10px; text-align: center; }
+.t2t th { background: var(--card); }
+.level.soon { opacity: .75; }
+.tblscroll { overflow-x: auto; max-width: 100%; }
+.t2t td { white-space: nowrap; }
+table.escala { border-collapse: collapse; margin: 6px auto; font-size: .95rem; }
+.escala td { padding: 2px 6px; text-align: center; min-width: 1.6em; }
+.escala tr.ey td { border-bottom: 1px dashed var(--line); }
+.e1 { color: #1e88e5; font-weight: 700; }
+.e2 { color: #d84315; font-weight: 700; }

@@ -1,0 +1,150 @@
+From 848ad4629c8cede4387c95e981cbeb4b07235136 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Fri, 4 Dec 2026 22:18:45 +0100
+Subject: [PATCH 5/5] =?UTF-8?q?Nivell=205:=20segones=20difer=C3=A8ncies=20?=
+ =?UTF-8?q?explicades=20des=20de=20zero?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Fase 5.8: el 1r exercici és afí i el 2n és una quadràtica pas a pas, amb un
+pas propi per a les segones diferències, una escala de diferències dibuixada
+i la predicció fent l'escala al revés. L'Estudi (5.8) i el formulari en
+porten l'explicació pas a pas i els errors típics. El boss es manté a 340 XP.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01AfUUQr5V9Xp2fM2D5RoFya
+---
+ css/estil.css      |  5 +++++
+ estudi-2a.html     | 15 +++++++++++++++
+ formularis-2a.html |  2 +-
+ js/nivell5.js      | 45 ++++++++++++++++++++++++++++++++++++++-------
+ 4 files changed, 59 insertions(+), 8 deletions(-)
+
+diff --git a/css/estil.css b/css/estil.css
+index bdce8fa..035ea3d 100644
+--- a/css/estil.css
++++ b/css/estil.css
+@@ -206,3 +206,8 @@ table.t2t { border-collapse: collapse; margin: 8px 0; font-size: .95rem; }
+ .level.soon { opacity: .75; }
+ .tblscroll { overflow-x: auto; max-width: 100%; }
+ .t2t td { white-space: nowrap; }
++table.escala { border-collapse: collapse; margin: 6px auto; font-size: .95rem; }
++.escala td { padding: 2px 6px; text-align: center; min-width: 1.6em; }
++.escala tr.ey td { border-bottom: 1px dashed var(--line); }
++.e1 { color: #1e88e5; font-weight: 700; }
++.e2 { color: #d84315; font-weight: 700; }
+diff --git a/estudi-2a.html b/estudi-2a.html
+index 31c593c..6c4200d 100644
+--- a/estudi-2a.html
++++ b/estudi-2a.html
+@@ -318,6 +318,21 @@
+             </table></div>
+             <p>Amb dades reals (que no encaixen exactament), representa els punts amb GeoGebra o el full de càlcul i tria el model que s'hi ajusta més.</p>
+           </div>
++          <div class="prop">
++            <p><b>Les segones diferències, pas a pas.</b> Taula: x = 0, 1, 2, 3, 4 → y = 1, 2, 5, 10, 17.</p>
++            <ol>
++              <li><b>Primeres diferències</b>: resta cada valor de y menys l'anterior: 2 − 1 = <b>1</b>, 5 − 2 = <b>3</b>, 10 − 5 = <b>5</b>, 17 − 10 = <b>7</b>. No són iguals: <b>no</b> és afí.</li>
++              <li><b>Segones diferències</b>: ara fes el mateix amb la fila 1, 3, 5, 7 (no amb les y!): 3 − 1 = <b>2</b>, 5 − 3 = <b>2</b>, 7 − 5 = <b>2</b>. Són iguals: és <b>quadràtica</b>.</li>
++              <li><b>Predicció</b>: fes l'escala al revés. La propera primera diferència és 7 + 2 = 9, i la propera y és 17 + 9 = <b>26</b>.</li>
++            </ol>
++            <div class="tblwrap"><table class="tbl" style="margin:8px auto">
++              <tr><th>y</th><td>1</td><td></td><td>2</td><td></td><td>5</td><td></td><td>10</td><td></td><td>17</td><td></td><td>26</td></tr>
++              <tr><th>1es dif.</th><td></td><td>+1</td><td></td><td>+3</td><td></td><td>+5</td><td></td><td>+7</td><td></td><td>+9</td><td></td></tr>
++              <tr><th>2es dif.</th><td></td><td></td><td>+2</td><td></td><td>+2</td><td></td><td>+2</td><td></td><td>+2</td><td></td><td></td></tr>
++            </table></div>
++            <p><b>Per què?</b> En una recta, la y puja sempre el mateix a cada pas. En una paràbola, el que puja cada vegada <b>creix sempre el mateix</b>: com un personatge que cau i a cada segon va 10 m/s més de pressa. Per això les diferències no són iguals, però les seves diferències sí.</p>
++          </div>
++          <div class="warn2"><ul><li>Les segones diferències es calculen amb la fila de les <b>primeres diferències</b>, no amb les y.</li><li>Resta sempre «la de la dreta menys la de l'esquerra», també quan surten negatives.</li><li>Si les primeres diferències ja són iguals, no cal continuar: és afí.</li></ul></div>
+         </article>
+       </section>
+ 
+diff --git a/formularis-2a.html b/formularis-2a.html
+index 871e4dd..cbd9612 100644
+--- a/formularis-2a.html
++++ b/formularis-2a.html
+@@ -72,7 +72,7 @@
+       <tr><td>Màxims i mínims en problemes</td><td>El valor màxim o mínim és al vèrtex: x<sub>v</sub> diu quan; y<sub>v</sub>, quant.</td><td>h = −5t<sup>2</sup> + 20t → màxim als 2 s: 20 m</td></tr>
+       <tr><td>Proporcionalitat inversa</td><td>y = <span class="frac"><span>k</span><span>x</span></span>: x · y = k sempre. Hipèrbola; no talla els eixos.</td><td>y = <span class="frac"><span>120</span><span>x</span></span>: x = 20 → y = 6</td></tr>
+       <tr><td>Exponencial</td><td>y = a · b<sup>x</sup>. b &gt; 1 creix · 0 &lt; b &lt; 1 decreix. A cada pas es multiplica per b.</td><td>y = 500 · 2<sup>x</sup> → x = 3: 4 000</td></tr>
+-      <tr><td>Quin model?</td><td>Diferències constants → afí · segones diferències constants → quadràtica · x · y constant → inversa · quocients constants → exponencial.</td><td>6, 18, 54, 162 (×3) → exponencial</td></tr>
++      <tr><td>Quin model?</td><td>Diferències (cada y menys l'anterior) constants → afí · segones diferències (les diferències de les diferències) constants → quadràtica · x · y constant → inversa · quocients constants → exponencial.</td><td>1, 2, 5, 10: diferències +1, +3, +5 → segones +2, +2 → quadràtica · 6, 18, 54, 162 (×3) → exponencial</td></tr>
+     </tbody></table></div></section>
+     <section class="fm" id="n6"><header><span class="badge">NIVELL 6 · EL MAPA DEL JOC</span><h2>Mesura: Pitàgores, semblança i pendents</h2></header><div class="tblwrap"><table class="ft"><thead><tr><th>Concepte</th><th>La regla</th><th>Un exemple</th></tr></thead><tbody>
+       <tr><td>Pitàgores</td><td>a<sup>2</sup> = b<sup>2</sup> + c<sup>2</sup> (a = hipotenusa). Per a un catet, es resta.</td><td>Pantalla de 80 × 45 cm → d = √<span class="rad">80<sup>2</sup> + 45<sup>2</sup></span> ≈ 91,8 cm</td></tr>
+diff --git a/js/nivell5.js b/js/nivell5.js
+index 6769761..1eb5993 100644
+--- a/js/nivell5.js
++++ b/js/nivell5.js
+@@ -191,21 +191,51 @@
+   // ---------- F8 · Quin model? (diferències, quocients o productes; proporcionalitat inversa) ----------
+   var MODELS = ['Afí', 'Quadràtica', 'Exponencial', 'Proporcionalitat inversa'];
+   var CONST = ['Les primeres diferències', 'Les segones diferències', 'Els quocients entre valors seguits', 'Els productes x · y'];
++  // «Escala» de diferències: la fila de les y, a sota les primeres diferències i, si cal, les segones
++  function escala(ys, lvl) {
++    var d1 = [], d2 = [], k, row = function (cells, cls) { return '<tr class="' + cls + '">' + cells.map(function (c) { return '<td>' + c + '</td>'; }).join('') + '</tr>'; };
++    for (k = 1; k < ys.length; k++) d1.push(ys[k] - ys[k - 1]);
++    for (k = 1; k < d1.length; k++) d2.push(d1[k] - d1[k - 1]);
++    var sg = function (v) { return (v >= 0 ? '+' : '') + fmt(v); }, n = ys.length * 2 - 1, r1 = [], r2 = [], r3 = [];
++    for (k = 0; k < n; k++) {
++      r1.push(k % 2 ? '' : '<b>' + fmt(ys[k / 2]) + '</b>');
++      r2.push(k % 2 ? '<span class="e1">' + sg(d1[(k - 1) / 2]) + '</span>' : (k && k < n - 1 ? '' : ''));
++      r3.push(k % 2 === 0 && k > 0 && k < n - 1 ? '<span class="e2">' + sg(d2[k / 2 - 1]) + '</span>' : '');
++    }
++    return '<div class="tblscroll"><table class="escala">' + row(r1, 'ey') + (lvl >= 1 ? row(r2, 'ed1') : '') + (lvl >= 2 ? row(r3, 'ed2') : '') + '</table></div>' +
++      '<p class="small">' + (lvl >= 1 ? '<span class="e1">■</span> primeres diferències' : '') + (lvl >= 2 ? ' · <span class="e2">■</span> segones diferències' : '') + '</p>';
++  }
+   function genF8(r, i) {
+-    var kind = (i + r.int(0, 3)) % 4, xs = kind === 3 ? [1, 2, 3, 4] : [0, 1, 2, 3], ys, next, nx = xs[3] + 1, f;
++    // Ordre: 1r afí (guiat), 2n quadràtica pas a pas (segones diferències des de zero), després exponencial i inversa
++    var kind = i === 0 ? 0 : i === 1 ? 1 : (i === 2) === r.bool() ? 2 : 3;
++    var xs = kind === 3 ? [1, 2, 3, 4] : [0, 1, 2, 3], ys, next, nx = xs[3] + 1, f;
+     if (kind === 0) { var m = nz(r, -6, 9), n = r.int(1, 30) + (m < 0 ? -5 * m : 0); f = function (x) { return m * x + n; }; }
+-    if (kind === 1) { var c = r.int(0, 10), aa = r.pick([1, 2, 3]); f = function (x) { return aa * x * x + c; }; }
++    if (kind === 1) { var c = r.int(0, 10), aa = r.pick([1, 2, 3]), bq = r.int(0, 3); f = function (x) { return aa * x * x + bq * x + c; }; }
+     if (kind === 2) { var a0 = r.pick([2, 3, 5, 10]), bb = r.pick([2, 3]); f = function (x) { return a0 * Math.pow(bb, x); }; }
+     if (kind === 3) { var K = r.pick([60, 120, 240]); f = function (x) { return K / x; }; }
+     ys = xs.map(f); next = f(nx);
+     var d = [ys[1] - ys[0], ys[2] - ys[1], ys[3] - ys[2]];
+-    var ctxs = ['Monedes segons els minuts', 'Píxels segons el nivell de zoom', 'Còpies d\'un virus del joc segons les hores', 'Temps per carregar segons els servidors en paral·lel'];
++    var ctxs = ['Monedes segons els minuts', 'Altura d\'un salt (en píxels) segons els fotogrames', 'Còpies d\'un virus del joc segons les hores', 'Temps per carregar segons els servidors en paral·lel'];
++    var step1 = { q: 'Calcula les primeres diferències: cada valor de y menys l\'anterior.', parts: [{ ans: d[0], w: 4 }, ', ', { ans: d[1], w: 4 }, ', ', { ans: d[2], w: 4 }], hint: 'Primera: ' + fmt(ys[1]) + ' − ' + fmt(ys[0]) + '. Després fes el mateix amb cada parella de valors seguits (amb signe).', show: 'Primeres diferències: ' + d.map(fmt).join(', ') + escala(ys, 1) };
++    if (kind === 1) {
++      var e = [d[1] - d[0], d[2] - d[1]], d4 = d[2] + e[1];
++      return {
++        title: 'Quin model? Les segones diferències',
++        ctx: ctxs[1] + ':' + G.tbl('x', xs, 'y', ys) + '<p class="small">Quan les primeres diferències <b>no</b> són iguals, encara no saps quin model és. Calcularàs les «diferències de les diferències».</p>',
++        steps: [
++          step1,
++          { q: 'Les primeres diferències no són iguals. Fes el mateix amb elles: resta cada diferència menys l\'anterior. Són les <b>segones diferències</b>.', parts: [{ ans: e[0], w: 4 }, ', ', { ans: e[1], w: 4 }], hint: 'Ara treballa només amb la fila de les primeres diferències (' + d.map(fmt).join(', ') + '): ' + fmt(d[1]) + ' − ' + fmt(d[0]) + ' i ' + fmt(d[2]) + ' − ' + fmt(d[1]) + '.', show: 'Segones diferències: ' + e.map(fmt).join(', ') + ' → <b>són iguals</b>' + escala(ys, 2) },
++          { q: 'Les segones diferències són constants. Quin model és?', choices: MODELS, ans: 1, hint: 'Primeres diferències constants → afí. Segones diferències constants → …', show: 'Quadràtica (una paràbola): els salts creixen sempre el mateix' },
++          { q: 'Predicció: quant valdrà y per a x = ' + nx + '?', parts: ['y = ', { ans: next, w: 6 }], hint: 'Fes l\'escala al revés: la propera primera diferència és l\'última (' + fmt(d[2]) + ') més la segona diferència (' + fmt(e[1]) + '). Després suma-la a l\'últim valor de y.', show: 'Propera diferència: ' + fmt(d[2]) + ' + ' + fmt(e[1]) + ' = ' + fmt(d4) + ' → y(' + nx + ') = ' + fmt(ys[3]) + ' + ' + fmt(d4) + ' = ' + fmt(next) + escala(ys.concat([next]), 2) }
++        ]
++      };
++    }
+     return {
+       title: 'Quin model?', ctx: ctxs[kind] + ':' + G.tbl('x', xs, 'y', ys),
+       steps: [
+-        { q: 'Calcula les primeres diferències (cada valor menys l\'anterior).', parts: [{ ans: d[0], w: 4 }, ', ', { ans: d[1], w: 4 }, ', ', { ans: d[2], w: 4 }], hint: 'y₂ − y₁, y₃ − y₂, y₄ − y₃ (amb signe).', show: 'Diferències: ' + d.map(fmt).join(', ') },
+-        { q: 'Què és constant en aquesta taula?', choices: CONST, ans: kind, hint: 'Si les diferències no són iguals, prova les diferències de les diferències, els quocients (y₂ : y₁…) i els productes x · y.', show: CONST[kind] + (kind === 1 ? ': ' + fmt(d[1] - d[0]) : kind === 2 ? ': × ' + fmt(ys[1] / ys[0]) : kind === 3 ? ': ' + fmt(xs[0] * ys[0]) : ': ' + fmt(d[0])) },
+-        { q: 'Quin model hi correspon?', choices: MODELS, ans: kind, hint: 'Diferències → afí · segones diferències → quadràtica · quocients → exponencial · productes → inversa.', show: MODELS[kind] },
++        step1,
++        { q: 'Què és constant en aquesta taula?', choices: CONST, ans: kind, hint: 'Si les primeres diferències no són iguals, prova (per ordre): les segones diferències, els quocients (y₂ : y₁…) i els productes x · y.', show: CONST[kind] + (kind === 2 ? ': × ' + fmt(ys[1] / ys[0]) : kind === 3 ? ': ' + fmt(xs[0] * ys[0]) : ': ' + fmt(d[0])) },
++        { q: 'Quin model hi correspon?', choices: MODELS, ans: kind, hint: 'Primeres diferències → afí · segones diferències → quadràtica · quocients → exponencial · productes → inversa.', show: MODELS[kind] },
+         { q: 'Predicció: quant valdrà y per a x = ' + nx + '?', parts: ['y = ', { ans: next, w: 6 }], hint: 'Continua el patró que és constant.', show: 'y(' + nx + ') = ' + fmt(next) }
+       ]
+     };
+@@ -265,7 +295,8 @@
+       { id: 'N5M7', fase: 7, titol: 'Seguidors que es disparen', sabers: 'Exponencial amb percentatges (creixement i decreixement)', n: 4, gen: genF7, estudi: 'n5-exponencial',
+         teoria: 'y = a · b<sup>x</sup>: a = valor inicial, b = índex de variació.<br>+20 % → b = 1,2 · −20 % → b = 0,8. Cada pas es <b>multiplica</b> per b (no se suma).' },
+       { id: 'N5M8', fase: 8, titol: 'Quin model?', sabers: 'Diferències, quocients o productes; proporcionalitat inversa', n: 4, gen: genF8, estudi: 'n5-model',
+-        teoria: 'Diferències constants → afí · segones diferències constants → quadràtica · quocients constants → exponencial · productes x · y constants → proporcionalitat inversa, y = k / x.' },
++        teoria: '<b>Primeres diferències</b>: cada y menys l\'anterior. Si són iguals → <b>afí</b>.<br><b>Segones diferències</b>: si les primeres no són iguals, resta-les entre elles. Si ara són iguals → <b>quadràtica</b>.' + escala([1, 4, 9, 16], 2) +
++          'Si no: quocients constants (y₂ : y₁…) → <b>exponencial</b> · productes x · y constants → <b>proporcionalitat inversa</b>, y = k / x.' },
+       { id: 'N5M9', fase: 9, titol: 'Caça de bugs del N5', sabers: 'Errors típics amb els models', n: 5, gen: genF9,
+         teoria: 'Bugs típics: pendent girat (x a dalt) · vèrtex sense el signe de −b · índex 0,2 en lloc de 1,2 · tall amb l\'eix Y escrit (n, 0) · dir «afí» només perquè decreix.' },
+       { id: 'N5B', fase: 10, boss: true, titol: 'BOSS del Nivell 5', sabers: 'Entrenament del boss: un exercici de cada fase, sense pistes', n: 9,
+-- 
+2.43.0
+
