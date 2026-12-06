@@ -1,4 +1,4 @@
-/* Temporada 2 · Tràiler de desembre: un minijoc per sessió (S47–S53), sense nota */
+/* Temporada 2 · Tràiler de desembre: un minijoc per sessió (S47–S52) i l'Enigma de Nadal per vacances */
 (function () {
   var KEY = 'cgs-trailer-t2';
   var DOCENT = /[?&]docent\b/.test(location.search);
@@ -63,13 +63,13 @@
     { id: 'e3', s: 'S50', d: '2026-12-15', dl: 'dt 15/12', t: 'Juga i registra', desc: 'Juga 30 segons a «Caça monedes», mira la taula de les teves dades i la seva gràfica.', medal: 'Analista de partides', fn: ep3 },
     { id: 'e4', s: 'S51', d: '2026-12-16', dl: 'dc 16/12', t: 'Dissenya el salt', desc: 'Mou els controls i fes que el salt superi els reptes. Connexió amb el Nivell 2.', medal: 'Dissenyador/a de salts', fn: ep4 },
     { id: 'e5', s: 'S52', d: '2026-12-17', dl: 'dj 17/12', t: 'Dominó de gràfiques', desc: 'Memory per parelles: troba cada història amb la seva gràfica.', medal: 'Memòria de dades', fn: ep5 },
-    { id: 'e7', s: 'S53', d: '2026-12-21', dl: 'dl 21/12', t: 'Enigma de Nadal', desc: 'Cinc cadenats amb tot el que hem après. Obre la caixa del codi secret!', medal: 'Enigma resolt', fn: ep7 }
+    { id: 'e7', s: 'Nadal', d: '2026-12-17', dl: 'dj 17/12 · a casa', t: 'Enigma de Nadal', desc: 'Missió de vacances: cinc cadenats amb tot el que hem après. Escriu el procediment a la fitxa del dossier i porta-la el dilluns 11/1.', medal: 'Enigma resolt', fn: ep7 }
   ];
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function open(ep) { return DOCENT || today() >= ep.d; }
   function medal(id) { if (!S.medals[id]) { S.medals[id] = Date.now(); save(); } }
 
-  // Passaport de la Temporada 2 (S47–S53): la profe segella el passaport de paper quan veu la insígnia
+  // Passaport de la Temporada 2 (S47–S52 i l'Enigma de Nadal): la profe segella el passaport de paper quan veu la insígnia
   var PREMIS = [
     { n: 5, t: 'Comodí de gener', d: 'tries el teu rol del GDD (cap. 4) abans que ningú' },
     { n: 7, t: 'Saló de la fama', d: 'el teu nom al Saló de la fama del Classroom' }
@@ -82,12 +82,12 @@
         var ok = got >= p.n, falten = p.n - got;
         return '<li class="' + (ok ? 'ok' : '') + '"><span class="pn">' + p.n + ' insígnies</span> → <b>' + p.t + '</b> <span class="small2">(' + p.d + ')</span> <span class="pst">' + (ok ? '✔ desbloquejat' : 'et ' + (falten === 1 ? 'falta 1' : 'falten ' + falten)) + '</span></li>';
       }).join('') + '</ul>' +
-      '<p class="small2">No compta per a la nota. Si un dia faltes, pots fer l\'episodi a casa abans de l\'11/1.</p></section>';
+      '<p class="small2">Si un dia faltes, pots fer l\'episodi a casa abans de l\'11/1. L\'Enigma de Nadal es fa a casa per vacances: porta el dossier amb els procediments el dilluns 11/1.</p></section>';
   }
 
   function hub() {
     var h = '<section class="intro"><span class="badge" style="background:#1f5c66">TRÀILER</span><h2>Temporada 2 · «El joc creix»</h2>' +
-      '<p>El joc del primer trimestre ja funciona. Ara el volem fer créixer: personatges que es mouen, punts que pugen, bateries que es gasten… Tot això es pot <b>dibuixar</b>. Al desembre veurem el tràiler de la temporada: un minijoc per sessió, per explorar i jugar. <b>No compta per a la nota.</b></p>' +
+      '<p>El joc del primer trimestre ja funciona. Ara el volem fer créixer: personatges que es mouen, punts que pugen, bateries que es gasten… Tot això es pot <b>dibuixar</b>. Al desembre veurem el tràiler de la temporada: un minijoc per sessió, per explorar i jugar.</p>' +
       '<div class="medals">' + EPS.map(function (e) { return '<span class="medal' + (S.medals[e.id] ? '' : ' off') + '">' + (S.medals[e.id] ? '★ ' : '☆ ') + e.medal + '</span>'; }).join('') + '</div>' +
       (DOCENT ? '<p class="small2">Mode docent: tots els episodis oberts.</p>' : '') + '</section>' + passaport() + '<div class="eps">';
     EPS.forEach(function (e, k) {
@@ -383,7 +383,7 @@
     ];
     var got = S.e7 || [];
     function draw() {
-      var h = '<p class="snow">❄ ❄ ❄</p><p>La caixa amb el regal de l\'estudi té <b>cinc cadenats</b>. Cada cadenat s\'obre amb un nombre d\'una xifra. Quan els tingueu tots, el <b>codi secret</b> és la llista dels cinc nombres. Es pot fer en equip!</p>';
+      var h = '<p class="snow">❄ ❄ ❄</p><p>La caixa amb el regal de l\'estudi té <b>cinc cadenats</b>. Cada cadenat s\'obre amb un nombre d\'una xifra. Quan els tinguis tots, el <b>codi secret</b> és la llista dels cinc nombres. És la missió de vacances: escriu el procediment de cada cadenat a la fitxa del dossier abans de provar el nombre, i porta-la el dilluns 11/1.</p>';
       L.forEach(function (l, k) {
         var ok = got[k] !== undefined;
         h += '<div class="lock' + (ok ? ' open' : '') + '"><div class="ln">' + (ok ? l.a : (k + 1)) + '</div><div><b>' + l.t + '</b><p>' + l.q + '</p>' + (l.fig ? '<div style="max-width:320px">' + l.fig + '</div>' : '') +
@@ -391,7 +391,7 @@
       });
       var code = L.map(function (l, k) { return got[k] !== undefined ? l.a : '_'; }).join(' ');
       h += '<div class="code">' + code + '</div>';
-      if (got.filter(function (x) { return x !== undefined; }).length === L.length) h += done(ep, '<b>Codi 4 3 5 8 6: caixa oberta!</b> Dins hi ha el missatge de l\'estudi: «Gràcies per un primer trimestre fantàstic. Bones festes i fins a la Temporada 2!»');
+      if (got.filter(function (x) { return x !== undefined; }).length === L.length) h += done(ep, '<b>Codi 4 3 5 8 6: caixa oberta!</b> Dins hi ha el missatge de l\'estudi: «Gràcies per un primer trimestre fantàstic. Bones festes i fins a l\'11/1!»');
       root.innerHTML = frame(ep, h); wireBack();
       [].forEach.call(root.querySelectorAll('[data-k]'), function (b) {
         b.onclick = function () {
