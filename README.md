@@ -163,18 +163,18 @@ Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 34
 - **Cas real Silksong** (`js/nivell4-cas.js`): tres missions de 4 exercicis que segueixen la fitxa 4.C de les sessions de l'11, 12 i 13/1 (mateixes preguntes, intervals A–D del full de càlcul i la decisió de l'estudi). Les dades són fixes (reals); el que canvia per alumne són els mesos i els intervals. Si es tornen a consultar les dades a SteamCharts, s'han de canviar les llistes `AV` i `MX` del principi del fitxer.
 - La fase 4.5 fa servir les dades reals de Silksong del cas real (SteamCharts, consulta 4/12/2026), les mateixes del full «Silksong · Full de partida».
 
-## Temporada 2 · Tràiler (després de la junta, 9–17/12, i l'Enigma per Nadal)
+## Temporada 2 · Tràiler (minijocs a classe 9–16/12 i missions de Nadal)
 
-`trailer.html`: un minijoc per sessió per a les sessions de desembre (S47–S52), d'exploració, i l'**Enigma de Nadal** com a missió de vacances. Cada episodi s'obre automàticament el seu dia (amb `?docent` s'obren tots) i dona una insígnia. Al mapa del joc la targeta «Temporada 2» apareix a partir del 9/12.
+`trailer.html`: dos minijocs a classe (S50 i S51) i, per Nadal, els episodis 1, 2 i 4 i l'Enigma. Cada episodi s'obre automàticament el seu dia (amb `?docent` s'obren tots) i dona una insígnia. Al mapa del joc la targeta «Temporada 2» apareix a partir del 9/12.
 
 | Episodi | Sessió | Minijoc |
 |---|---|---|
 | Pròleg · Posa't al dia | S47 · dc 9/12 | Sessió de tancament: llista del que falta (missions dels nivells 2 i 3, informe i preguntes ràpides) |
-| 1 · El joc creix | S48 · dj 10/12 | Presentació de la Temporada 2 i primera ullada: què fa el personatge segons la gràfica |
-| 2 · Històries amb gràfiques | S49 · dl 14/12 | Tria la gràfica de cada història i la història de cada gràfica (10 preguntes) |
+| 1 · El joc creix | Nadal · dj 17/12 · a casa | Presentació de la Temporada 2 per fer sol/a i primera ullada: què fa el personatge segons la gràfica |
+| 2 · Històries amb gràfiques | Nadal · dj 17/12 · a casa | Tria la gràfica de cada història i la història de cada gràfica (10 preguntes) |
 | 3 · Juga i registra | S50 · dt 15/12 | «Caça monedes» 30 s → taula de dades (punts i vides cada 3 s) → gràfiques → preguntes |
-| 4 · Dissenya el salt | S51 · dc 16/12 | Controls lliscants de h(t) = −5t² + vt + h₀ i 5 reptes (altura màxima, aterratge, mur, plataforma) |
-| 5 · Dominó de gràfiques | S52 · dj 17/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
+| 4 · Dissenya el salt | Nadal · dj 17/12 · a casa | Controls lliscants de h(t) = −5t² + vt + h₀ i 5 reptes (altura màxima, aterratge, mur, plataforma) |
+| 5 · Dominó de gràfiques | S51 · dc 16/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
 | 6 · Enigma de Nadal | Nadal · dj 17/12 · a casa | Missió de vacances: cinc cadenats amb continguts del trimestre (codi final 4 3 5 8 6). Es reparteix el 17/12, el procediment va a la fitxa del dossier i es revisa el dl 11/1 |
 
 **Passaport de la Temporada 2** (a la portada del tràiler): comptador «X de 7 insígnies» amb barra, i l'estat de les recompenses (5 insígnies → Comodí de gener; 7 → Saló de la fama del Classroom). Els episodis no es tornen a tancar: si un dia falten, es poden fer a casa abans de l'11/1.

@@ -58,11 +58,11 @@
   // ---------- Episodis ----------
   var EPS = [
     { id: 'e6', pro: true, s: 'S47', d: '2026-12-09', dl: 'dc 9/12', t: 'Posa\'t al dia', desc: 'Abans de començar: què et queda pendent del trimestre (missions, informes i preguntes ràpides).', medal: 'Al dia', fn: ep6 },
-    { id: 'e1', s: 'S48', d: '2026-12-10', dl: 'dj 10/12', t: 'El joc creix', desc: 'Presentació de la Temporada 2 i primera ullada a les gràfiques.', medal: 'Temporada 2 desbloquejada', fn: ep1 },
-    { id: 'e2', s: 'S49', d: '2026-12-14', dl: 'dl 14/12', t: 'Històries amb gràfiques', desc: 'Quina gràfica explica cada història? I quina història explica cada gràfica?', medal: 'Narrador/a de gràfiques', fn: ep2 },
+    { id: 'e1', s: 'Nadal', d: '2026-12-17', dl: 'dj 17/12 · a casa', t: 'El joc creix', desc: 'Missió de Nadal: descobreix de què va la Temporada 2 i fes una primera ullada a les gràfiques.', medal: 'Temporada 2 desbloquejada', fn: ep1 },
+    { id: 'e2', s: 'Nadal', d: '2026-12-17', dl: 'dj 17/12 · a casa', t: 'Històries amb gràfiques', desc: 'Quina gràfica explica cada història? I quina història explica cada gràfica?', medal: 'Narrador/a de gràfiques', fn: ep2 },
     { id: 'e3', s: 'S50', d: '2026-12-15', dl: 'dt 15/12', t: 'Juga i registra', desc: 'Juga 30 segons a «Caça monedes», mira la taula de les teves dades i la seva gràfica.', medal: 'Analista de partides', fn: ep3 },
-    { id: 'e4', s: 'S51', d: '2026-12-16', dl: 'dc 16/12', t: 'Dissenya el salt', desc: 'Mou els controls i fes que el salt superi els reptes. Connexió amb el Nivell 2.', medal: 'Dissenyador/a de salts', fn: ep4 },
-    { id: 'e5', s: 'S52', d: '2026-12-17', dl: 'dj 17/12', t: 'Dominó de gràfiques', desc: 'Memory per parelles: troba cada història amb la seva gràfica.', medal: 'Memòria de dades', fn: ep5 },
+    { id: 'e4', s: 'Nadal', d: '2026-12-17', dl: 'dj 17/12 · a casa', t: 'Dissenya el salt', desc: 'Mou els controls i fes que el salt superi els reptes. Connexió amb el Nivell 2.', medal: 'Dissenyador/a de salts', fn: ep4 },
+    { id: 'e5', s: 'S51', d: '2026-12-16', dl: 'dc 16/12', t: 'Dominó de gràfiques', desc: 'Memory per parelles: troba cada història amb la seva gràfica.', medal: 'Memòria de dades', fn: ep5 },
     { id: 'e7', s: 'Nadal', d: '2026-12-17', dl: 'dj 17/12 · a casa', t: 'Enigma de Nadal', desc: 'Missió de vacances: cinc cadenats amb tot el que hem après. Escriu el procediment a la fitxa del dossier i porta-la el dilluns 11/1.', medal: 'Enigma resolt', fn: ep7 }
   ];
   function today() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -82,7 +82,7 @@
         var ok = got >= p.n, falten = p.n - got;
         return '<li class="' + (ok ? 'ok' : '') + '"><span class="pn">' + p.n + ' insígnies</span> → <b>' + p.t + '</b> <span class="small2">(' + p.d + ')</span> <span class="pst">' + (ok ? '✔ desbloquejat' : 'et ' + (falten === 1 ? 'falta 1' : 'falten ' + falten)) + '</span></li>';
       }).join('') + '</ul>' +
-      '<p class="small2">Si un dia faltes, pots fer l\'episodi a casa abans de l\'11/1. L\'Enigma de Nadal es fa a casa per vacances: porta el dossier amb els procediments el dilluns 11/1.</p></section>';
+      '<p class="small2">Si un dia faltes, pots fer l\'episodi a casa abans de l\'11/1. Per Nadal tens els episodis 1, 2 i 4 i l\'Enigma: porta el dossier amb el procediment de l\'Enigma el dilluns 11/1.</p></section>';
   }
 
   function hub() {
@@ -130,7 +130,7 @@
 
   // Episodi 1 · El joc creix
   function ep1(ep) {
-    root.innerHTML = frame(ep, '<p>A la Temporada 1 vam fer servir fórmules com h(t) = −5t<sup>2</sup> + 20t. A la Temporada 2 aprendrem a <b>llegir i dibuixar</b> com canvien les coses del joc: <b>funcions</b>. Comencem amb una primera ullada: cada gràfica mostra l\'altura del personatge segons el temps.</p><div id="qz"></div>');
+    root.innerHTML = frame(ep, '<p><b>Benvingut/da a la Temporada 2!</b> El joc del primer trimestre ja funciona; ara el farem créixer amb personatges que es mouen, punts que pugen i bateries que es gasten. A la Temporada 1 vam fer servir fórmules com h(t) = −5t<sup>2</sup> + 20t. A la Temporada 2 aprendrem a <b>llegir i dibuixar</b> com canvien les coses del joc: <b>funcions</b>.</p><p>Fes aquesta primera ullada pel teu compte: cada gràfica mostra l\'altura del personatge segons el temps. Mira-la d\'esquerra a dreta i tria què fa.</p><div id="qz"></div>');
     wireBack();
     var items = shuffle([
       { s: 'constant', a: 'Està quiet a la mateixa altura', why: 'Una línia horitzontal vol dir que l\'altura no canvia.' },
@@ -163,7 +163,7 @@
     quiz(ep, a.concat(b), function (ok, n) {
       var pass = ok / n >= 0.6;
       root.querySelector('#qz').innerHTML = '<p class="qtext">Has encertat <span class="score">' + ok + ' de ' + n + '</span>.</p>' +
-        (pass ? done(ep, 'Ara, a la llibreta: inventa una història del joc i dibuixa\'n la gràfica. Passa-la a un company perquè endevini la història.') : '<div class="fbk ko">Necessites 6 de 10 per a la insígnia. Torna-ho a provar: les històries surten en un altre ordre.</div>') +
+        (pass ? done(ep, 'Ara, a la llibreta: inventa una història del joc i dibuixa\'n la gràfica. Ensenya només la gràfica a algú de casa i mira si n\'endevina la història.') : '<div class="fbk ko">Necessites 6 de 10 per a la insígnia. Torna-ho a provar: les històries surten en un altre ordre.</div>') +
         '<div class="row"><button class="btn" onclick="location.reload()">Torna a jugar</button><button class="btn ghost" onclick="location.hash=\'\'">Torna al tràiler</button></div>';
     });
   }
