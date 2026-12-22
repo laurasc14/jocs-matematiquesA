@@ -297,10 +297,10 @@
       { id: 'N5M8', fase: 8, titol: 'Quin model?', sabers: 'Diferències, quocients o productes; proporcionalitat inversa', n: 4, gen: genF8, estudi: 'n5-model',
         teoria: '<b>Primeres diferències</b>: cada y menys l\'anterior. Si són iguals → <b>afí</b>.<br><b>Segones diferències</b>: si les primeres no són iguals, resta-les entre elles. Si ara són iguals → <b>quadràtica</b>.' + escala([1, 4, 9, 16], 2) +
           'Si no: quocients constants (y₂ : y₁…) → <b>exponencial</b> · productes x · y constants → <b>proporcionalitat inversa</b>, y = k / x.' },
-      { id: 'N5M9', fase: 9, titol: 'Caça de bugs del N5', sabers: 'Errors típics amb els models', n: 5, gen: genF9,
+      { id: 'N5M9', fase: 9, opcional: true, titol: 'Entrenament · Caça de bugs del N5', sabers: 'Errors típics amb els models (opcional, per entrenar)', n: 5, gen: genF9,
         teoria: 'Bugs típics: pendent girat (x a dalt) · vèrtex sense el signe de −b · índex 0,2 en lloc de 1,2 · tall amb l\'eix Y escrit (n, 0) · dir «afí» només perquè decreix.' },
-      { id: 'N5B', fase: 10, boss: true, titol: 'BOSS del Nivell 5', sabers: 'Entrenament del boss: un exercici de cada fase, sense pistes', n: 9,
-        gen: function (r, i, used) { return FASES[i](r, i === 8 ? r.int(0, 4) : r.int(0, 3), used); },
+      { id: 'N5B', fase: 10, boss: true, titol: 'BOSS del Nivell 5', sabers: 'Entrenament del boss: un exercici de cada fase, sense pistes', n: 8,
+        gen: function (r, i, used) { return FASES[i](r, r.int(0, 3), used); },
         teoria: 'Al boss no hi ha pistes. Pots fer servir el formulari. Recorda les unitats als pendents i als resultats.' }
     ]
   });
