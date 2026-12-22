@@ -69,27 +69,11 @@
   function open(ep) { return DOCENT || today() >= ep.d; }
   function medal(id) { if (!S.medals[id]) { S.medals[id] = Date.now(); save(); } }
 
-  // Passaport de la Temporada 2 (S47–S52 i l'Enigma de Nadal): la profe segella el passaport de paper quan veu la insígnia
-  var PREMIS = [
-    { n: 5, t: 'Comodí de gener', d: 'tries el teu rol del GDD (cap. 4) abans que ningú' },
-    { n: 7, t: 'Saló de la fama', d: 'el teu nom al Saló de la fama del Classroom' }
-  ];
-  function passaport() {
-    var got = EPS.filter(function (e) { return S.medals[e.id]; }).length, tot = EPS.length;
-    return '<section class="passport"><div class="phead"><span class="badge" style="background:#1f5c66">PASSAPORT</span> <b>Passaport de la Temporada 2</b><b class="pcount">' + got + ' de ' + tot + ' insígnies</b></div>' +
-      '<div class="xpbar" title="' + got + ' de ' + tot + ' insígnies"><span style="width:' + Math.round(100 * got / tot) + '%"></span></div>' +
-      '<ul class="prizes">' + PREMIS.map(function (p) {
-        var ok = got >= p.n, falten = p.n - got;
-        return '<li class="' + (ok ? 'ok' : '') + '"><span class="pn">' + p.n + ' insígnies</span> → <b>' + p.t + '</b> <span class="small2">(' + p.d + ')</span> <span class="pst">' + (ok ? '✔ desbloquejat' : 'et ' + (falten === 1 ? 'falta 1' : 'falten ' + falten)) + '</span></li>';
-      }).join('') + '</ul>' +
-      '<p class="small2">Si un dia faltes, pots fer l\'episodi a casa abans de l\'11/1. Per Nadal tens els episodis 1, 2 i 4 i l\'Enigma: porta el dossier amb el procediment de l\'Enigma el dilluns 11/1.</p></section>';
-  }
-
   function hub() {
     var h = '<section class="intro"><span class="badge" style="background:#1f5c66">TRÀILER</span><h2>Temporada 2 · «El joc creix»</h2>' +
       '<p>El joc del primer trimestre ja funciona. Ara el volem fer créixer: personatges que es mouen, punts que pugen, bateries que es gasten… Tot això es pot <b>dibuixar</b>. Al desembre veurem el tràiler de la temporada: un minijoc per sessió, per explorar i jugar.</p>' +
       '<div class="medals">' + EPS.map(function (e) { return '<span class="medal' + (S.medals[e.id] ? '' : ' off') + '">' + (S.medals[e.id] ? '★ ' : '☆ ') + e.medal + '</span>'; }).join('') + '</div>' +
-      (DOCENT ? '<p class="small2">Mode docent: tots els episodis oberts.</p>' : '') + '</section>' + passaport() + '<div class="eps">';
+      (DOCENT ? '<p class="small2">Mode docent: tots els episodis oberts.</p>' : '') + '</section>' + '<div class="eps">';
     EPS.forEach(function (e, k) {
       var o = open(e);
       h += '<button class="ep' + (S.medals[e.id] ? ' got' : '') + '" data-k="' + k + '"' + (o ? '' : ' disabled') + '><span class="badge">' + (e.pro ? 'PRÒLEG' : 'EPISODI ' + (EPS[0].pro ? k : k + 1)) + ' · ' + e.s + '</span>' +

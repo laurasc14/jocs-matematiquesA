@@ -49,7 +49,7 @@
     if (MISSIONS[idx].nivell.obre && avuiN() < MISSIONS[idx].nivell.obre) return false;   // nivells de la T2: s'obren el seu dia
     // Cada nivell s'obre per la seva fase 1; dins del nivell, les fases van en ordre
     for (var i = 0; i < idx; i++) {
-      if (MISSIONS[i].nivell !== MISSIONS[idx].nivell) continue;
+      if (MISSIONS[i].nivell !== MISSIONS[idx].nivell || MISSIONS[i].opcional) continue;   // les missions opcionals (entrenament) no bloquegen res
       var st = P().missions[MISSIONS[i].id]; if (!st || !st.done) return false;
     }
     return true;
@@ -170,7 +170,7 @@
     if (DOCENT) h += '<p class="docent">Mode docent: totes les missions desbloquejades.</p>';
     if (NOTICE) { h += '<p class="warn">' + NOTICE + '</p>'; NOTICE = ''; }
     h += '<a class="card estudi-link" href="estudi-2a.html"><span class="badge tr">ESTUDI</span> <b>Teoria de la Temporada 2</b> · Funcions, models i mesura: definicions, exemples resolts i errors típics. També hi tens els <b>formularis</b>, que pots fer servir als bosses. →</a>';
-    h += '<a class="card estudi-link t2link" href="trailer.html' + q + '"><span class="badge tr">TRÀILER</span> <b>Tràiler «El joc creix»</b> · Els minijocs de desembre i el teu passaport d\'insígnies. →</a>';
+    h += '<a class="card estudi-link t2link" href="trailer.html' + q + '"><span class="badge tr">TRÀILER</span> <b>Tràiler «El joc creix»</b> · Els minijocs de desembre i les missions de Nadal. →</a>';
     h += '<h2 class="part">Nivells</h2>';
     NV2.forEach(function (nv) {
       var obert = DOCENT || !nv.obre || avuiN() >= nv.obre;
@@ -178,7 +178,7 @@
       nv.missions.forEach(function (m) {
         var idx = MISSIONS.indexOf(m), st = p.missions[m.id] || {}, open = unlocked(idx);
         h += '<button class="mission' + (m.boss ? ' boss' : '') + (st.done ? ' done' : '') + (open ? '' : ' locked') + '" data-id="' + m.id + '"' + (open ? '' : ' disabled') + '>' +
-          '<span class="badge">' + badgeOf(m) + '</span><span class="mt">' + m.titol + '</span><span class="ms">' + m.sabers + '</span>' +
+          '<span class="badge">' + badgeOf(m) + '</span>' + (m.opcional ? '<span class="tag" style="align-self:flex-start;margin:4px 0 0">opcional</span>' : '') + '<span class="mt">' + m.titol + '</span><span class="ms">' + m.sabers + '</span>' +
           '<span class="mstate">' + (st.done ? '✔ Superada · ' + (st.best || 0) + ' / ' + (st.max || '?') + ' XP' : open ? (st.runs ? 'En curs' : 'Disponible') : obert ? '🔒 Bloquejada' : '🔒 ' + obreTxt(nv.obre).replace(/^s/, 'S')) + '</span></button>';
       });
       h += '</div></section>';

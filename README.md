@@ -145,8 +145,8 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 | | 6 | El preu òptim | Màxim d'una quadràtica (ingressos d'una skin) |
 | | 7 | Seguidors que es disparen | Exponencial amb percentatges |
 | | 8 | Quin model? | Diferències, quocients o productes; proporcionalitat inversa |
-| | 9 | Caça de bugs del N5 | Errors típics |
-| | BOSS | Boss del Nivell 5 | 9 exercicis · **340 XP** |
+| | 9 | Entrenament · Caça de bugs (opcional) | Errors típics |
+| | BOSS | Boss del Nivell 5 | 8 exercicis · **320 XP** |
 | **6 · El mapa del joc** (s'obre el 25/2 · boss dc 10/3) | 1 | Pitàgores al món real | Diagonals de pantalles, distàncies al mapa, és rectangle? |
 | | 2 | Sprites, maquetes i plànols | Raó de semblança, escales, àrees ×k² |
 | | 3 | El teorema de Tales | Posició de Tales i segments proporcionals |
@@ -154,7 +154,7 @@ Per obrir totes les fases d'un nivell que ja s'ha fet a classe, edita `var ENTRE
 | | 5 | Pendents i rampes | Pendent en % i norma de rampes del CTE (10 %, 8 %, 6 %) |
 | | BOSS | Boss del Nivell 6 | 5 exercicis · **200 XP** |
 
-Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 340 XP · N6 → 5 fases, boss 200 XP. El cas real de Silksong (4.C1–4.C3) és un bloc a part, abans del Nivell 4: no compta com a fase del N4 ni entra al boss.
+Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 8 fases (més l'entrenament opcional), boss 320 XP · N6 → 5 fases, boss 200 XP. El cas real de Silksong (4.C1–4.C3) és un bloc a part, abans del Nivell 4: no compta com a fase del N4 ni entra al boss.
 
 - Les dates d'obertura són a cada `js/nivellN.js` (`obre: 20270111`…). A l'Inici, l'enllaç «🎮 Joc de la Temporada 2» s'activa l'11/1.
 - L'informe de l'Inici recull les dues temporades (les missions de la T2 surten al final de la taula, després de les de la T1).
@@ -177,7 +177,7 @@ Per al full d'avaluació: N4 → 7 fases, boss 260 XP · N5 → 9 fases, boss 34
 | 5 · Dominó de gràfiques | S51 · dc 16/12 | Memory història ↔ gràfica, per a 1 o 2 jugadors |
 | 6 · Enigma de Nadal | Nadal · dj 17/12 · a casa | Missió de vacances: cinc cadenats amb continguts del trimestre (codi final 4 3 5 8 6). Es reparteix el 17/12, el procediment va a la fitxa del dossier i es revisa el dl 11/1 |
 
-**Passaport de la Temporada 2** (a la portada del tràiler): comptador «X de 7 insígnies» amb barra, i l'estat de les recompenses (5 insígnies → Comodí de gener; 7 → Saló de la fama del Classroom). Els episodis no es tornen a tancar: si un dia falten, es poden fer a casa abans de l'11/1.
+Els episodis no es tornen a tancar: si un dia falten, es poden fer a casa.
 
 ## Mode repàs
 
@@ -244,7 +244,7 @@ escape.html       escape room de repàs de la 1a avaluació (S42)
 js/escape-data.js  cadenats de l'escape room (claus en hash)
 js/escape.js      motor de l'escape room
 css/escape.css    estil de l'escape room
-trailer.html      Temporada 2 · tràiler de desembre (un minijoc per sessió) i passaport
+trailer.html      Temporada 2 · tràiler de desembre i missions de Nadal
 temporada2.html   Temporada 2: el joc pas a pas (nivells 4–6, diari)
 entrenament-1a.html  mode entrenament · preguntes ràpides de la 1a avaluació
 entrenament-2a.html  mode entrenament · preguntes ràpides de la 2a avaluació
